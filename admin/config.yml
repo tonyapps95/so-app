@@ -1,0 +1,79 @@
+# Cấu hình trang quản trị (/admin).
+# Khi đã có repo trên GitHub, chỉ cần sửa dòng "repo" bên dưới thành: ten-tai-khoan/ten-repo
+backend:
+  name: github
+  repo: TEN-TAI-KHOAN/TEN-REPO
+  branch: main
+  commit_messages:
+    create: "Viết mới {{collection}}: {{slug}}"
+    update: "Sửa {{collection}}: {{slug}}"
+    delete: "Xoá {{collection}}: {{slug}}"
+    uploadMedia: "Tải lên {{path}}"
+    deleteMedia: "Xoá {{path}}"
+
+media_folder: assets/uploads
+public_folder: /assets/uploads
+
+collections:
+  - name: posts
+    label: Nhật ký
+    label_singular: Bài viết
+    description: Những bài tự sự, ghi chép, suy nghĩ của Tony.
+    folder: _posts
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    sortable_fields: [date, title]
+    summary: "{{title}} · {{date | date('DD/MM/YYYY')}}"
+    fields:
+      - { name: title, label: Tiêu đề, widget: string }
+      - { name: date, label: Ngày đăng, widget: datetime, format: "YYYY-MM-DD HH:mm:ss ZZ" }
+      - { name: tom_tat, label: Tóm tắt ngắn (hiện ở trang chủ), widget: text, required: false }
+      - { name: cover, label: Ảnh bìa, widget: image, required: false }
+      - { name: tags, label: Nhãn, widget: list, required: false, default: [] }
+      - { name: published, label: Hiện trên blog (tắt = bản nháp), widget: boolean, default: true, required: false }
+      - { name: giong_noi, label: Viết bằng giọng nói, widget: boolean, default: false, required: false }
+      - { name: body, label: Nội dung, widget: markdown }
+
+  - name: apps
+    label: Ứng dụng
+    label_singular: Ứng dụng
+    description: Các app của Tony. Số thứ tự lớn hơn sẽ hiện trước.
+    folder: _apps
+    create: true
+    slug: "{{slug}}"
+    summary: "{{so_thu_tu}}. {{title}} · {{trang_thai}}"
+    fields:
+      - { name: title, label: Tên app, widget: string }
+      - { name: so_thu_tu, label: Số thứ tự, widget: number, value_type: int, default: 1 }
+      - { name: trang_thai, label: Trạng thái, widget: select, options: ["Đang làm", "Thử nghiệm", "Đã lên Google Play", "Tạm dừng"], default: "Đang làm" }
+      - { name: thang_ra_mat, label: Tháng ra mắt (ví dụ 03/2027), widget: string, required: false }
+      - { name: mo_ta_ngan, label: Mô tả một câu, widget: string }
+      - { name: google_play, label: Link Google Play, widget: string, required: false }
+      - { name: icon, label: Icon app, widget: image, required: false }
+      - { name: hien_thi, label: Hiện trên blog, widget: boolean, default: true }
+      - { name: body, label: Câu chuyện về app, widget: markdown, required: false }
+
+  - name: settings
+    label: Cài đặt blog
+    files:
+      - name: general
+        label: Tên, câu nói, màu sắc
+        file: _data/settings.yml
+        fields:
+          - { name: title, label: Tên blog, widget: string }
+          - { name: author, label: Tên hiển thị, widget: string }
+          - { name: tagline, label: Câu giới thiệu, widget: text }
+          - { name: quote, label: Câu nói trên thẻ cam, widget: text }
+          - { name: quote_label, label: Dòng dưới câu nói, widget: string }
+          - { name: accent, label: Màu điểm nhấn, widget: color }
+          - { name: footer_note, label: Dòng nhỏ cuối trang, widget: string }
+          - { name: contact_label, label: Chữ trên nút liên hệ, widget: string }
+          - { name: contact_url, label: Link liên hệ (để trống = ẩn nút), widget: string, required: false }
+      - name: about
+        label: Trang Về Tony
+        file: ve-tony.md
+        fields:
+          - { name: layout, label: Layout, widget: hidden, default: page }
+          - { name: permalink, label: Đường dẫn, widget: hidden, default: /ve-tony/ }
+          - { name: title, label: Tiêu đề, widget: string }
+          - { name: body, label: Nội dung, widget: markdown }

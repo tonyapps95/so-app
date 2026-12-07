@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#3b2416">
+<title>Viết bằng giọng nói · Sổ App của Tony</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..800,100&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE   ấm, gọn, như ngồi nói chuyện với cuốn sổ
+   IDEA    máy ghi âm gỗ cũ cạnh trang giấy kem
+   PICTURE nút mic tròn màu cam lớn, có vòng sóng khi đang nghe
+   COLOUR  giấy kem, gỗ sẫm, cam cháy giống blog
+   TYPE    Fraunces SOFT + Nunito
+   LAYOUT  laptop: máy ghi bên trái, trang viết bên phải; điện thoại: mic trên, trang viết dưới */
+:root{--paper:#f5e6cc;--paper2:#fbf2e2;--wood:#ecd5b0;--line:#d9bb8c;--ink:#3b2416;--ink2:#5a3a22;--muted:#6b4a30;--accent:#bf5020;--on:#fff8ec;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+.fr,h1{font-family:Fraunces,Georgia,serif;font-variation-settings:'SOFT' 100}
+.grain{height:12px;background:repeating-linear-gradient(90deg,#7a4a2a 0 38px,#8f5b34 38px 70px,#6b3f22 70px 96px)}
+.wrap{max-width:1180px;margin:0 auto;padding:20px max(16px,4vw) 48px}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+.bar a{font-weight:800;color:var(--ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+h1{margin:14px 0 20px;font-weight:800;font-size:clamp(34px,6vw,52px);line-height:1.05}
+.grid{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:28px;align-items:start}
+.deck{background:var(--ink);color:var(--paper);border-radius:28px;padding:28px;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;box-shadow:0 8px 0 #24150c;position:sticky;top:16px}
+.mic{width:148px;height:148px;border-radius:50%;border:0;background:var(--accent);color:var(--on);cursor:pointer;display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 6px 0 #8a3d12, inset 0 -8px 0 rgba(0,0,0,.12)}
+.mic:active{transform:translateY(3px);box-shadow:0 3px 0 #8a3d12}
+.mic svg{width:58px;height:58px}
+.mic.on{background:#e0462a}
+.mic.on::before,.mic.on::after{content:"";position:absolute;inset:-12px;border-radius:50%;border:3px solid #f08a4b;opacity:0}
+@media (prefers-reduced-motion:no-preference){.mic.on::before{animation:ring 1.6s ease-out infinite}.mic.on::after{animation:ring 1.6s ease-out .8s infinite}}
+@keyframes ring{from{transform:scale(.9);opacity:.9}to{transform:scale(1.35);opacity:0}}
+.state{font-weight:800;font-size:20px}
+.timer{font-variant-numeric:tabular-nums;color:var(--wood)}
+.deck label{font-size:14px;color:var(--wood)}
+.deck select{font:inherit;font-size:16px;border-radius:12px;border:0;padding:10px 12px;min-height:44px;background:var(--paper);color:var(--ink)}
+.tips{font-size:14px;color:var(--wood);text-align:left;margin:4px 0 0;padding-left:18px}
+.page{background:var(--paper2);border:2px solid var(--line);border-radius:28px;padding:24px;display:flex;flex-direction:column;gap:14px;box-shadow:0 6px 0 #c9a678}
+.fld{display:flex;flex-direction:column;gap:6px}
+.fld>span{font-weight:800;font-size:15px}
+input[type=text],input[type=password],textarea{font:inherit;font-size:16px;color:var(--ink);background:#fffaf1;border:2px solid var(--line);border-radius:14px;padding:12px 14px;width:100%}
+input:focus,textarea:focus,select:focus,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#title{font-family:Fraunces,Georgia,serif;font-variation-settings:'SOFT' 100;font-size:24px;font-weight:700}
+#body{min-height:300px;resize:vertical;line-height:1.7;font-size:18px}
+.interim{min-height:1.6em;color:var(--muted);font-style:italic}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{font:inherit;font-weight:800;font-size:15px;min-height:44px;padding:10px 16px;border-radius:14px;border:2px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
+.btn:hover{background:var(--wood)}
+.btn.main{background:var(--accent);border-color:var(--accent);color:var(--on);font-size:17px;padding:12px 22px}
+.btn.main:hover{filter:brightness(.93)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.check{display:flex;gap:10px;align-items:center;font-weight:700;min-height:44px}
+.check input{width:22px;height:22px;accent-color:var(--accent)}
+.msg{border-radius:16px;padding:14px 16px;font-weight:700}
+.msg.ok{background:#e4efd6;color:#2d4a14}
+.msg.err{background:#f8dccf;color:#7a2510}
+.msg.info{background:var(--wood);color:var(--ink)}
+.msg a{color:inherit}
+details{background:var(--paper2);border:2px solid var(--line);border-radius:20px;padding:4px 18px;margin-bottom:20px}
+summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
+details .in{display:grid;gap:12px;padding:6px 0 16px}
+details p{margin:0;font-size:15px;color:var(--ink2)}
+.count{font-size:14px;color:var(--muted)}
+@media (max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.deck{position:static;padding:22px}.mic{width:120px;height:120px}}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<div class="wrap">
+  <div class="bar">
+    <a href="../">← Trang quản trị</a>
+    <span id="conn" class="count"></span>
+  </div>
+  <h1>Viết bằng giọng nói</h1>
+
+  <details id="setup">
+    <summary>Kết nối với GitHub</summary>
+    <div class="in">
+      <p>Trang này đăng bài thẳng lên repo GitHub của blog. Nếu đã đăng nhập trang quản trị trên máy này, trang sẽ tự dùng lại. Nếu chưa, dán token GitHub (Fine-grained, quyền <b>Contents: Read and write</b> cho repo blog) vào đây. Token chỉ lưu trong trình duyệt của máy này.</p>
+      <label class="fld"><span>Repo (tên-tài-khoản/tên-repo)</span><input type="text" id="repo" autocomplete="off" spellcheck="false"></label>
+      <label class="fld"><span>Nhánh</span><input type="text" id="branch" value="main" autocomplete="off" spellcheck="false"></label>
+      <label class="fld"><span>Token GitHub</span><input type="password" id="token" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></label>
+      <div class="row"><button class="btn" id="saveSetup" type="button">Lưu kết nối</button><span id="setupMsg" class="count"></span></div>
+    </div>
+  </details>
+
+  <div class="grid">
+    <section class="deck" aria-label="Máy ghi âm">
+      <button class="mic" id="mic" type="button" aria-label="Bắt đầu nói">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7"/></svg>
+      </button>
+      <div class="state" id="state">Bấm để nói</div>
+      <div class="timer" id="timer">00:00</div>
+      <label for="lang">Ngôn ngữ đang nói</label>
+      <select id="lang"><option value="vi-VN">Tiếng Việt</option><option value="en-US">English</option></select>
+      <ul class="tips">
+        <li>Nói “<b>dấu phẩy</b>”, “<b>dấu chấm</b>”, “<b>chấm hỏi</b>” để thêm dấu câu.</li>
+        <li>Nói “<b>xuống dòng</b>” để sang đoạn mới.</li>
+        <li>Nói xong bấm mic lần nữa để dừng, rồi sửa chữ bên cạnh nếu cần.</li>
+      </ul>
+    </section>
+
+    <section class="page" aria-label="Bài viết">
+      <div id="support" class="msg info" hidden></div>
+      <label class="fld"><span>Tiêu đề</span><input type="text" id="title" placeholder="Để trống thì lấy câu đầu tiên"></label>
+      <label class="fld"><span>Nội dung</span><textarea id="body" placeholder="Bấm mic và bắt đầu kể…"></textarea></label>
+      <div class="interim" id="interim" aria-live="polite"></div>
+      <div class="row">
+        <span class="count" id="count">0 chữ</span>
+        <button class="btn" id="tidy" type="button">Sửa dấu câu, viết hoa</button>
+        <button class="btn" id="undo" type="button" disabled>Hoàn tác</button>
+        <button class="btn" id="clear" type="button">Xoá hết</button>
+      </div>
+      <label class="fld"><span>Nhãn (cách nhau bằng dấu phẩy)</span><input type="text" id="tags" placeholder="ví dụ: suy nghĩ, làm app"></label>
+      <label class="check"><input type="checkbox" id="draft"> Lưu dạng nháp, chưa hiện trên blog</label>
+      <div class="row"><button class="btn main" id="publish" type="button">Đăng bài</button><span class="count">Bản đang viết được tự lưu trên máy này.</span></div>
+      <div id="result" class="msg" hidden></div>
+    </section>
+  </div>
+</div>
+<script>
+{
+const $ = id => document.getElementById(id);
+const store = {
+  get(k){ try { return localStorage.getItem('tonyvoice.' + k); } catch (e) { return null; } },
+  set(k, v){ try { localStorage.setItem('tonyvoice.' + k, v); } catch (e) {} }
+};
+const els = { mic: $('mic'), state: $('state'), timer: $('timer'), lang: $('lang'), title: $('title'), body: $('body'), interim: $('interim'), count: $('count'), tags: $('tags'), draft: $('draft'), publish: $('publish'), result: $('result'), repo: $('repo'), branch: $('branch'), token: $('token'), conn: $('conn') };
+
+/* ---------- kết nối ---------- */
+function cmsToken(){
+  try { const u = JSON.parse(localStorage.getItem('sveltia-cms.user') || 'null'); return u && u.token ? u.token : ''; } catch (e) { return ''; }
+}
+function token(){ return store.get('token') || cmsToken(); }
+function showConn(){
+  const r = els.repo.value.trim();
+  const ok = /^[\w.-]+\/[\w.-]+$/.test(r) && !/TEN-/.test(r) && token();
+  els.conn.textContent = ok ? 'Đã kết nối: ' + r : 'Chưa kết nối GitHub';
+  if (!ok) $('setup').open = true;
+}
+els.repo.value = store.get('repo') || '';
+els.branch.value = store.get('branch') || 'main';
+els.token.value = store.get('token') || '';
+fetch('../config.yml', { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
+  const m = t.match(/^\s*repo:\s*["']?([^\s"']+)/m), b = t.match(/^\s*branch:\s*["']?([^\s"']+)/m);
+  if (m && !els.repo.value && !/TEN-/.test(m[1])) els.repo.value = m[1];
+  if (b && !store.get('branch')) els.branch.value = b[1];
+  showConn();
+}).catch(showConn);
+$('saveSetup').addEventListener('click', () => {
+  store.set('repo', els.repo.value.trim()); store.set('branch', els.branch.value.trim() || 'main'); store.set('token', els.token.value.trim());
+  $('setupMsg').textContent = 'Đã lưu.'; showConn();
+});
+
+/* ---------- bản nháp tự lưu ---------- */
+els.title.value = store.get('title') || '';
+els.body.value = store.get('body') || '';
+els.tags.value = store.get('tags') || '';
+els.lang.value = store.get('lang') || 'vi-VN';
+function words(){ const n = els.body.value.trim() ? els.body.value.trim().split(/\s+/).length : 0; els.count.textContent = n + ' chữ'; }
+function save(){ store.set('title', els.title.value); store.set('body', els.body.value); store.set('tags', els.tags.value); words(); }
+['input', 'change'].forEach(ev => { els.title.addEventListener(ev, save); els.body.addEventListener(ev, save); els.tags.addEventListener(ev, save); });
+els.lang.addEventListener('change', () => { store.set('lang', els.lang.value); if (listening) { stop(); start(); } });
+words();
+
+/* ---------- hoàn tác ---------- */
+let undoText = null;
+function remember(){ undoText = els.body.value; $('undo').disabled = false; }
+$('undo').addEventListener('click', () => { if (undoText === null) return; els.body.value = undoText; undoText = null; $('undo').disabled = true; save(); });
+
+/* ---------- dấu câu bằng lời ---------- */
+const cmds = [
+  [/\s*(dấu )?chấm xuống dòng\s*/gi, '.\n\n'],
+  [/\s*xuống dòng\s*/gi, '\n\n'],
+  [/\s*(dấu )?chấm hỏi\s*/gi, '? '],
+  [/\s*(dấu )?chấm than\s*/gi, '! '],
+  [/\s*dấu hai chấm\s*/gi, ': '],
+  [/\s*dấu chấm phẩy\s*/gi, '; '],
+  [/\s*dấu chấm\s*/gi, '. '],
+  [/\s*dấu phẩy\s*/gi, ', '],
+  [/\s*new paragraph\s*/gi, '\n\n'],
+  [/\s*question mark\s*/gi, '? '],
+  [/\s*full stop\s*/gi, '. '],
+  [/\s*comma\s*/gi, ', ']
+];
+function applyCmds(t){ for (const [re, to] of cmds) t = t.replace(re, to); return t; }
+function tidy(t){
+  t = applyCmds(t);
+  t = t.replace(/[ \t]+([,.;:!?])/g, '$1').replace(/[ \t]{2,}/g, ' ').replace(/ *\n */g, '\n').replace(/\n{3,}/g, '\n\n');
+  t = t.replace(/(^|[.!?]\s+|\n+)(\p{Ll})/gu, (m, a, c) => a + c.toUpperCase());
+  return t.trim();
+}
+$('tidy').addEventListener('click', () => { remember(); els.body.value = tidy(els.body.value); save(); });
+let clearArmed = false;
+$('clear').addEventListener('click', e => {
+  if (!clearArmed) { clearArmed = true; e.target.textContent = 'Bấm lần nữa để xoá'; setTimeout(() => { clearArmed = false; e.target.textContent = 'Xoá hết'; }, 3000); return; }
+  remember(); els.body.value = ''; els.title.value = ''; clearArmed = false; e.target.textContent = 'Xoá hết'; save();
+});
+
+/* ---------- nhận giọng nói ---------- */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null, listening = false, t0 = 0, tick = null, lastFinal = '';
+if (!SR) {
+  const box = $('support'); box.hidden = false;
+  box.textContent = 'Trình duyệt này chưa hỗ trợ nhận giọng nói. Hãy mở trang bằng Chrome trên Android hoặc máy tính, hoặc bấm vào ô Nội dung rồi dùng nút micro trên bàn phím điện thoại để đọc.';
+  els.mic.disabled = true; els.state.textContent = 'Không hỗ trợ';
+}
+function append(text){
+  text = applyCmds(text).replace(/^\s+/, '');
+  if (!text) return;
+  const cur = els.body.value;
+  const sep = !cur || /\s$/.test(cur) ? '' : ' ';
+  els.body.value = cur + sep + text;
+  els.body.scrollTop = els.body.scrollHeight;
+  save();
+}
+function setUI(on){
+  els.mic.classList.toggle('on', on);
+  els.mic.setAttribute('aria-label', on ? 'Dừng nói' : 'Bắt đầu nói');
+  els.state.textContent = on ? 'Đang nghe…' : 'Bấm để nói';
+}
+function start(){
+  if (!SR) return;
+  rec = new SR();
+  rec.lang = els.lang.value; rec.continuous = true; rec.interimResults = true;
+  lastFinal = '';
+  rec.onresult = e => {
+    let interim = '';
+    for (let i = e.resultIndex; i < e.results.length; i++) {
+      const r = e.results[i], t = r[0].transcript;
+      if (r.isFinal) {
+        // Một số máy Android trả lại cả câu cũ, chỉ lấy phần mới
+        const add = lastFinal && t.startsWith(lastFinal) ? t.slice(lastFinal.length) : t;
+        lastFinal = t;
+        append(add);
+      } else interim += t;
+    }
+    els.interim.textContent = interim;
+  };
+  rec.onerror = e => {
+    if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { listening = false; setUI(false); show('err', 'Trình duyệt chưa cho phép dùng micro. Bấm biểu tượng ổ khoá cạnh địa chỉ trang, bật Micro rồi thử lại.'); }
+    else if (e.error === 'network') { show('err', 'Nhận giọng nói cần có mạng. Kiểm tra kết nối rồi bấm mic lại.'); listening = false; setUI(false); }
+  };
+  rec.onend = () => { els.interim.textContent = ''; if (listening) { try { rec.start(); lastFinal = ''; } catch (e) { setTimeout(() => listening && start(), 300); } } else { clearInterval(tick); setUI(false); } };
+  try { rec.start(); } catch (e) {}
+  listening = true; setUI(true);
+  t0 = Date.now(); clearInterval(tick);
+  tick = setInterval(() => { const s = Math.floor((Date.now() - t0) / 1000); els.timer.textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }, 500);
+}
+function stop(){ listening = false; if (rec) try { rec.stop(); } catch (e) {} clearInterval(tick); setUI(false); }
+els.mic.addEventListener('click', () => { listening ? stop() : (remember(), start()); });
+
+/* ---------- đăng bài ---------- */
+function show(kind, html){ els.result.hidden = false; els.result.className = 'msg ' + kind; els.result.innerHTML = html; }
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function slugify(s){
+  return s.toLowerCase().replace(/đ/g, 'd').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60).replace(/-+$/, '') || 'bai-viet';
+}
+const pad = n => String(n).padStart(2, '0');
+function stamp(d){
+  const off = -d.getTimezoneOffset(), sg = off >= 0 ? '+' : '-', a = Math.abs(off);
+  return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds()) + ' ' + sg + pad(Math.floor(a / 60)) + pad(a % 60);
+}
+function b64(str){
+  const bytes = new TextEncoder().encode(str); let bin = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  return btoa(bin);
+}
+async function put(repo, branch, tk, path, content, msg){
+  return fetch('https://api.github.com/repos/' + repo + '/contents/' + path.split('/').map(encodeURIComponent).join('/'), {
+    method: 'PUT',
+    headers: { 'Authorization': 'Bearer ' + tk, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json' },
+    body: JSON.stringify({ message: msg, content: b64(content), branch })
+  });
+}
+els.publish.addEventListener('click', async () => {
+  if (listening) stop();
+  const repo = (store.get('repo') || els.repo.value).trim(), branch = (store.get('branch') || els.branch.value || 'main').trim(), tk = token();
+  if (!/^[\w.-]+\/[\w.-]+$/.test(repo) || /TEN-/.test(repo) || !tk) { $('setup').open = true; show('err', 'Chưa kết nối GitHub. Điền repo và token ở mục “Kết nối với GitHub” phía trên rồi bấm Lưu kết nối.'); return; }
+  let body = tidy(els.body.value);
+  if (!body) { show('err', 'Chưa có nội dung. Bấm mic và nói vài câu trước đã.'); return; }
+  let title = els.title.value.trim();
+  if (!title) { title = body.split(/[.!?\n]/)[0].trim().split(/\s+/).slice(0, 12).join(' '); }
+  const tags = els.tags.value.split(',').map(s => s.trim()).filter(Boolean);
+  const now = new Date();
+  const day = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
+  const slug = slugify(title);
+  const fm = ['---', 'title: ' + JSON.stringify(title), 'date: ' + stamp(now), 'tags: ' + JSON.stringify(tags), 'giong_noi: true'];
+  if (els.draft.checked) fm.push('published: false');
+  fm.push('---', '');
+  const content = fm.join('\n') + body + '\n';
+  els.publish.disabled = true; show('info', 'Đang đăng…');
+  try {
+    let path = '', res = null;
+    for (let n = 0; n < 5; n++) {
+      path = '_posts/' + day + '-' + slug + (n ? '-' + (n + 1) : '') + '.md';
+      res = await put(repo, branch, tk, path, content, (els.draft.checked ? 'Nháp bằng giọng nói: ' : 'Bài mới bằng giọng nói: ') + title);
+      if (res.status !== 422) break;
+    }
+    if (res.ok) {
+      const base = location.pathname.replace(/admin\/voice\/.*$/, '');
+      const finalSlug = path.replace(/^_posts\/\d{4}-\d\d-\d\d-/, '').replace(/\.md$/, '');
+      const url = base + 'nhat-ky/' + now.getFullYear() + '/' + pad(now.getMonth() + 1) + '/' + finalSlug + '/';
+      show('ok', els.draft.checked
+        ? 'Đã lưu bản nháp “' + esc(title) + '”. Mở <a href="../">trang quản trị</a> để sửa tiếp và bật “Hiện trên blog” khi muốn đăng.'
+        : 'Đã đăng “' + esc(title) + '”. Khoảng 1–2 phút nữa bài sẽ hiện ở <a href="' + esc(url) + '">đây</a>. Muốn sửa thì vào <a href="../">trang quản trị</a>.');
+      remember(); els.body.value = ''; els.title.value = ''; els.tags.value = ''; els.draft.checked = false; save();
+    } else if (res.status === 401 || res.status === 403) {
+      show('err', 'GitHub từ chối token (mã ' + res.status + '). Kiểm tra token còn hạn và có quyền Contents: Read and write cho repo ' + esc(repo) + '.');
+    } else if (res.status === 404) {
+      show('err', 'Không tìm thấy repo ' + esc(repo) + ' hoặc nhánh ' + esc(branch) + '. Kiểm tra lại tên trong mục Kết nối.');
+    } else {
+      show('err', 'Đăng không được (mã ' + res.status + '). Bài vẫn còn nguyên ở đây, thử lại sau nhé.');
+    }
+  } catch (e) {
+    show('err', 'Không kết nối được GitHub. Kiểm tra mạng rồi thử lại. Bài vẫn còn nguyên ở đây.');
+  }
+  els.publish.disabled = false;
+});
+}
+</script>
+</body>
+</html>

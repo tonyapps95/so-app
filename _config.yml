@@ -1,0 +1,28 @@
+# Cấu hình chung của blog. Tên, câu giới thiệu, màu... sửa trong trang /admin (mục "Cài đặt blog").
+lang: vi
+timezone: Asia/Ho_Chi_Minh
+markdown: kramdown
+permalink: /nhat-ky/:year/:month/:title/
+
+collections:
+  apps:
+    output: true
+    permalink: /ung-dung/:name/
+
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+  - scope: { path: "", type: apps }
+    values: { layout: app }
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+
+# Dùng cho RSS feed (đọc blog bằng ứng dụng RSS)
+title: Sổ App của Tony
+description: Nhật ký làm những app nhỏ cùng AI.
+plugins:
+  - jekyll-feed

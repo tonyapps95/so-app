@@ -1,0 +1,16 @@
+---
+layout: default
+title: Nhật ký
+---
+<section class="article" style="max-width:900px">
+  <h1>Nhật ký</h1>
+  <p class="note" style="font-size:16px">Những điều {{ site.data.settings.author }} nghĩ, làm và học được.</p>
+  {%- assign years = site.posts | group_by_exp: "p", "p.date | date: '%Y'" -%}
+  {%- for y in years %}
+  <div class="year fr">{{ y.name }}</div>
+  {%- for p in y.items %}
+  <a class="row" href="{{ p.url | relative_url }}"><span class="d">{{ p.date | date: "%d/%m" }}</span><span class="t">{{ p.title }}</span></a>
+  {%- endfor %}
+  {%- endfor %}
+  {%- if site.posts.size == 0 %}<div class="empty" style="margin-top:24px">Chưa có bài viết nào.</div>{% endif %}
+</section>

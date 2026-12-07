@@ -1,0 +1,57 @@
+---
+layout: default
+title: Trang chủ
+---
+{%- assign s = site.data.settings -%}
+{%- assign apps = site.apps | where_exp: "a", "a.hien_thi != false" | sort: "so_thu_tu", "last" | reverse -%}
+{%- assign latest = site.posts.first -%}
+<section class="wrap hero">
+  <div class="lead">
+    {%- if latest %}
+    <span class="pill hot">Bài mới nhất · {{ latest.date | date: "%d/%m/%Y" }}</span>
+    <h1><a href="{{ latest.url | relative_url }}">{{ latest.title }}</a></h1>
+    <p>{{ latest.tom_tat | default: latest.excerpt | strip_html | strip_newlines | truncatewords: 45 }}</p>
+    <a class="btn" href="{{ latest.url | relative_url }}">Đọc tiếp</a>
+    {%- else %}
+    <span class="pill hot">Sắp có bài đầu tiên</span>
+    <h1>{{ s.tagline }}</h1>
+    {%- endif %}
+  </div>
+  <aside class="sun" aria-label="{{ s.quote_label }}">
+    <div class="rays" aria-hidden="true"></div>
+    <div class="q">
+      <blockquote>“{{ s.quote }}”</blockquote>
+      <div><div style="font-weight:800">{{ s.quote_label }}</div><div style="font-size:14px">{{ s.author }}</div></div>
+    </div>
+  </aside>
+</section>
+
+<section class="wrap sec" id="ung-dung">
+  <div class="side">
+    <h2>Mục lục ứng dụng</h2>
+    <p class="note">Những app {{ s.author }} đã và đang làm.</p>
+  </div>
+  <div class="main">
+    {%- for a in apps %}{% include app-row.html app=a %}{% endfor %}
+    {%- if apps.size == 0 %}<div class="empty">Chưa có app nào ở đây. App đầu tiên đang được nấu.</div>{% endif %}
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:24px">
+      <h2>Từ nhật ký</h2>
+      <a href="{{ '/nhat-ky/' | relative_url }}" style="font-weight:800">Xem tất cả bài viết</a>
+    </div>
+    <div class="cards">
+      {%- for p in site.posts offset: 1 limit: 6 %}
+      <a class="card" href="{{ p.url | relative_url }}">
+        <span class="pill line">{{ p.date | date: "%d/%m/%Y" }}</span>
+        <h3>{{ p.title }}</h3>
+        <p>{{ p.tom_tat | default: p.excerpt | strip_html | strip_newlines | truncatewords: 26 }}</p>
+      </a>
+      {%- endfor %}
+    </div>
+    {%- if site.posts.size < 2 %}<div class="empty">Các bài viết cũ hơn sẽ hiện ở đây.</div>{% endif %}
+  </div>
+</section>

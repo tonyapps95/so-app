@@ -1,0 +1,12 @@
+{%- assign a = include.app -%}
+<div class="app">
+  <span class="no fr">{% if a.icon %}<img src="{{ a.icon | relative_url }}" alt="">{% else %}{{ a.so_thu_tu | prepend: '0' | slice: -2, 2 }}{% endif %}</span>
+  <div class="txt">
+    <a class="name fr" href="{{ a.url | relative_url }}">{{ a.title }}</a>
+    <div class="desc">{{ a.mo_ta_ngan }}</div>
+  </div>
+  <span class="when">{{ a.trang_thai }}{% if a.thang_ra_mat and a.thang_ra_mat != "" %} · {{ a.thang_ra_mat }}{% endif %}</span>
+  {%- if a.google_play and a.google_play != "" %}
+  <a class="btn hot" href="{{ a.google_play }}">Google Play</a>
+  {%- endif %}
+</div>

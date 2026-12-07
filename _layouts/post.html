@@ -1,0 +1,20 @@
+---
+layout: default
+---
+{%- assign words = content | strip_html | number_of_words -%}
+{%- assign mins = words | divided_by: 200 | plus: 1 -%}
+<article class="article">
+  <div class="meta">
+    <span class="pill hot">{{ page.date | date: "%d/%m/%Y" }}</span>
+    <span>{{ mins }} phút đọc</span>
+    {%- if page.giong_noi %}<span class="pill">Viết bằng giọng nói</span>{% endif %}
+    {%- for t in page.tags %}<span class="pill">{{ t }}</span>{% endfor %}
+  </div>
+  <h1>{{ page.title }}</h1>
+  {%- if page.cover %}<figure class="cover"><img src="{{ page.cover | relative_url }}" alt=""></figure>{% endif %}
+  <div class="prose">{{ content }}</div>
+  <nav class="pager" aria-label="Bài khác">
+    {%- if page.previous %}<a href="{{ page.previous.url | relative_url }}">← {{ page.previous.title }}</a>{% else %}<span></span>{% endif %}
+    {%- if page.next %}<a href="{{ page.next.url | relative_url }}" style="text-align:right">{{ page.next.title }} →</a>{% endif %}
+  </nav>
+</article>
