@@ -2,15 +2,30 @@
 layout: default
 title: Nhật ký
 ---
-<section class="article" style="max-width:900px">
-  <h1>Nhật ký</h1>
-  <p class="note" style="font-size:16px">Những điều {{ site.data.settings.author }} nghĩ, làm và học được.</p>
-  {%- assign years = site.posts | group_by_exp: "p", "p.date | date: '%Y'" -%}
-  {%- for y in years %}
-  <div class="year fr">{{ y.name }}</div>
-  {%- for p in y.items %}
-  <a class="row" href="{{ p.url | relative_url }}"><span class="d">{{ p.date | date: "%d/%m" }}</span><span class="t">{{ p.title }}</span></a>
-  {%- endfor %}
-  {%- endfor %}
-  {%- if site.posts.size == 0 %}<div class="empty" style="margin-top:24px">Chưa có bài viết nào.</div>{% endif %}
-</section>
+{%- assign s = site.data.settings -%}
+{%- assign years = site.posts | group_by_exp: "p", "p.date | date: '%Y'" -%}
+<div class="book">
+  <section class="page left plain" aria-label="Giới thiệu mục lục">
+    <h1 class="title">Mục lục</h1>
+    <p class="tagline">Những điều {{ s.author }} nghĩ, làm và học được, ghi lại theo ngày.</p>
+    <ul class="notes">
+      <li>{{ site.posts.size }} trang đã viết</li>
+      {%- for y in years %}<li><a href="#nam-{{ y.name }}">Năm {{ y.name }} · {{ y.items.size }} trang</a></li>{% endfor %}
+    </ul>
+    <div class="stamp" style="margin-top:32px"><span class="sun" aria-hidden="true"></span><div><q>{{ s.quote }}</q></div></div>
+  </section>
+  <section class="page right" aria-label="Danh sách bài viết">
+    <span class="ribbon" aria-hidden="true"></span>
+    {%- assign n = site.posts.size -%}
+    {%- for y in years %}
+    <h2 class="year" id="nam-{{ y.name }}"{% if forloop.first %} style="margin-top:0"{% endif %}>{{ y.name }}</h2>
+    <ol class="toc">
+      {%- for p in y.items %}
+      <li><a href="{{ p.url | relative_url }}"><span class="n">{{ p.date | date: "%d/%m" }}</span><span class="t">{{ p.title }}</span><span class="dots"></span><span class="p">trang {{ n }}</span></a></li>
+      {%- assign n = n | minus: 1 -%}
+      {%- endfor %}
+    </ol>
+    {%- endfor %}
+    {%- if site.posts.size == 0 %}<p class="empty">Chưa có trang nào được viết.</p>{% endif %}
+  </section>
+</div>

@@ -1,12 +1,11 @@
 {%- assign a = include.app -%}
-<div class="app">
-  <span class="no fr">{% if a.icon %}<img src="{{ a.icon | relative_url }}" alt="">{% else %}{{ a.so_thu_tu | prepend: '0' | slice: -2, 2 }}{% endif %}</span>
-  <div class="txt">
-    <a class="name fr" href="{{ a.url | relative_url }}">{{ a.title }}</a>
-    <div class="desc">{{ a.mo_ta_ngan }}</div>
-  </div>
-  <span class="when">{{ a.trang_thai }}{% if a.thang_ra_mat and a.thang_ra_mat != "" %} · {{ a.thang_ra_mat }}{% endif %}</span>
+<article class="note">
+  <span class="tape" aria-hidden="true"></span>
+  <span class="ic">{% if a.icon %}<img src="{{ a.icon | relative_url }}" alt="">{% else %}{{ a.so_thu_tu | prepend: '0' | slice: -2, 2 }}{% endif %}</span>
+  <a class="nm" href="{{ a.url | relative_url }}">{{ a.title }}</a>
+  <span class="ds">{{ a.mo_ta_ngan }}</span>
+  <span class="st">{{ a.trang_thai }}{% if a.thang_ra_mat and a.thang_ra_mat != "" %} · {{ a.thang_ra_mat }}{% endif %}</span>
   {%- if a.google_play and a.google_play != "" %}
-  <a class="btn hot" href="{{ a.google_play }}">Google Play</a>
+  <a class="gp" href="{{ a.google_play }}">Tải trên Google Play</a>
   {%- endif %}
-</div>
+</article>

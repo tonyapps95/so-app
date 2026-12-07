@@ -8,40 +8,31 @@
 <meta name="description" content="{{ page.tom_tat | default: page.excerpt | default: s.tagline | strip_html | strip_newlines | truncate: 160 }}">
 <meta property="og:title" content="{{ page.title | default: s.title }}">
 <meta property="og:site_name" content="{{ s.title }}">
+<meta name="theme-color" content="#6b3f22">
 {%- if page.cover %}<meta property="og:image" content="{{ page.cover | absolute_url }}">{% endif %}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..800,100;1,9..144,400..800,100&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..800,100&family=Nunito:wght@400;600;700;800&family=Pangolin&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ '/assets/css/so-tay.css' | relative_url }}">
 <link rel="alternate" type="application/rss+xml" title="{{ s.title }}" href="{{ '/feed.xml' | relative_url }}">
 </head>
 <body>
-<div class="grain"></div>
-<header class="wrap">
-  <div class="top">
-    <span class="pill">{{ site.posts.size }} bài viết · Tháng {{ site.time | date: "%-m, %Y" }}</span>
-    <nav class="menu" aria-label="Menu chính">
-      <a href="{{ '/ung-dung/' | relative_url }}" {% if page.url contains '/ung-dung/' %}class="on"{% endif %}>Ứng dụng</a>
-      <a href="{{ '/nhat-ky/' | relative_url }}" {% if page.url contains '/nhat-ky/' %}class="on"{% endif %}>Nhật ký</a>
-      <a href="{{ '/ve-tony/' | relative_url }}" {% if page.url contains '/ve-tony/' %}class="on"{% endif %}>Về {{ s.author }}</a>
-    </nav>
-  </div>
-  <a class="mast fr" href="{{ '/' | relative_url }}">{{ s.title }}</a>
-  <div class="shelf"></div>
-</header>
-<main>
+<div class="desk">
+  <nav class="tabs" aria-label="Mục lục sổ">
+    <a href="{{ '/' | relative_url }}" {% if page.url == '/' or page.url == '/index.html' %}class="on" aria-current="page"{% endif %}>Trang đầu</a>
+    <a href="{{ '/nhat-ky/' | relative_url }}" {% if page.url contains '/nhat-ky/' %}class="on" aria-current="page"{% endif %}>Nhật ký</a>
+    <a href="{{ '/ung-dung/' | relative_url }}" {% if page.url contains '/ung-dung/' %}class="on" aria-current="page"{% endif %}>Ứng dụng</a>
+    <a href="{{ '/ve-tony/' | relative_url }}" {% if page.url contains '/ve-tony/' %}class="on" aria-current="page"{% endif %}>Về {{ s.author }}</a>
+  </nav>
+  <main>
 {{ content }}
-</main>
-<footer class="foot">
-  <div class="wrap">
-    <div>
-      <div class="t fr">{{ s.title }}</div>
-      <div class="s">{{ s.footer_note }} · © {{ site.time | date: "%Y" }}</div>
+  </main>
+  <footer class="foot">
+    <div class="card">
+      <b>{{ s.title }}</b>
+      <div>{{ s.footer_note }} · © {{ site.time | date: "%Y" }}{% if s.contact_url and s.contact_url != "" %} · <a href="{{ s.contact_url }}">{{ s.contact_label }}</a>{% endif %}</div>
     </div>
-    {%- if s.contact_url and s.contact_url != "" %}
-    <a class="btn" href="{{ s.contact_url }}">{{ s.contact_label }}</a>
-    {%- endif %}
-  </div>
-</footer>
+  </footer>
+</div>
 </body>
 </html>

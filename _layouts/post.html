@@ -3,18 +3,39 @@ layout: default
 ---
 {%- assign words = content | strip_html | number_of_words -%}
 {%- assign mins = words | divided_by: 200 | plus: 1 -%}
-<article class="article">
-  <div class="meta">
-    <span class="pill hot">{{ page.date | date: "%d/%m/%Y" }}</span>
-    <span>{{ mins }} phút đọc</span>
-    {%- if page.giong_noi %}<span class="pill">Viết bằng giọng nói</span>{% endif %}
-    {%- for t in page.tags %}<span class="pill">{{ t }}</span>{% endfor %}
-  </div>
-  <h1>{{ page.title }}</h1>
-  {%- if page.cover %}<figure class="cover"><img src="{{ page.cover | relative_url }}" alt=""></figure>{% endif %}
-  <div class="prose">{{ content }}</div>
-  <nav class="pager" aria-label="Bài khác">
-    {%- if page.previous %}<a href="{{ page.previous.url | relative_url }}">← {{ page.previous.title }}</a>{% else %}<span></span>{% endif %}
-    {%- if page.next %}<a href="{{ page.next.url | relative_url }}" style="text-align:right">{{ page.next.title }} →</a>{% endif %}
-  </nav>
-</article>
+{%- assign pageno = 0 -%}
+{%- for p in site.posts -%}{%- if p.url == page.url -%}{%- assign pageno = forloop.rindex -%}{%- endif -%}{%- endfor -%}
+<div class="book">
+  <aside class="page left" aria-label="Ghi chú bên lề">
+    <p class="big-date">{{ page.date | date: "%d/%m" }}</p>
+    <p class="weekday">{% include weekday.html date=page.date %}, năm {{ page.date | date: "%Y" }}</p>
+    <ul class="notes">
+      <li>{{ mins }} phút đọc</li>
+      <li>trang {{ pageno }} của cuốn sổ</li>
+    </ul>
+    <div>
+      {%- if page.giong_noi %}<span class="chip">viết bằng giọng nói</span>{% endif %}
+      {%- for t in page.tags %}<span class="chip">{{ t }}</span>{% endfor %}
+    </div>
+    {%- if page.cover %}
+    <figure class="polaroid"><span class="tape" aria-hidden="true"></span><img src="{{ page.cover | relative_url }}" alt=""></figure>
+    {%- endif %}
+    <nav class="turns" aria-label="Lật trang">
+      {%- if page.previous %}<a href="{{ page.previous.url | relative_url }}">← Trang trước: {{ page.previous.title }}</a>{% endif %}
+      {%- if page.next %}<a href="{{ page.next.url | relative_url }}">Trang sau: {{ page.next.title }} →</a>{% endif %}
+      <a href="{{ '/nhat-ky/' | relative_url }}">Về mục lục</a>
+    </nav>
+  </aside>
+  <article class="page right">
+    <span class="ribbon" aria-hidden="true"></span>
+    <p class="date">{% include weekday.html date=page.date %}, {{ page.date | date: "%d/%m/%Y" }}</p>
+    <h1 class="title">{{ page.title }}</h1>
+    <div class="prose">{{ content }}</div>
+    <span class="folio">trang {{ pageno }}</span>
+    {%- if page.next %}
+    <a class="dogear" href="{{ page.next.url | relative_url }}" aria-label="Lật sang trang sau: {{ page.next.title }}"><span>trang<br>sau</span></a>
+    {%- elsif page.previous %}
+    <a class="dogear" href="{{ page.previous.url | relative_url }}" aria-label="Lật về trang trước: {{ page.previous.title }}"><span>trang<br>trước</span></a>
+    {%- endif %}
+  </article>
+</div>

@@ -1,16 +1,23 @@
 ---
 layout: default
 ---
-<article class="article">
-  <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:center">
-    <span class="app" style="padding:0;border:0;background:none"><span class="no fr" style="width:88px;height:88px;font-size:34px;border-radius:26px">{% if page.icon %}<img src="{{ page.icon | relative_url }}" alt="">{% else %}{{ page.so_thu_tu | prepend: '0' | slice: -2, 2 }}{% endif %}</span></span>
-    <div>
-      <div class="meta"><span class="pill">{{ page.trang_thai }}</span>{% if page.thang_ra_mat and page.thang_ra_mat != "" %}<span>{{ page.thang_ra_mat }}</span>{% endif %}</div>
-      <h1 style="margin:6px 0 0">{{ page.title }}</h1>
-    </div>
-  </div>
-  <p class="fr" style="font-size:22px;line-height:1.5;color:var(--ink2);margin:20px 0">{{ page.mo_ta_ngan }}</p>
-  {%- if page.google_play and page.google_play != "" %}<a class="btn hot" href="{{ page.google_play }}">Tải trên Google Play</a>{% endif %}
-  <div class="prose" style="margin-top:32px">{{ content }}</div>
-  <nav class="pager"><a href="{{ '/ung-dung/' | relative_url }}">← Tất cả ứng dụng</a></nav>
-</article>
+<div class="book">
+  <aside class="page left plain" aria-label="Thông tin app">
+    <figure class="polaroid" style="max-width:220px">
+      <span class="tape" aria-hidden="true"></span>
+      <span style="display:flex;align-items:center;justify-content:center;aspect-ratio:1;background:#ecd5b0;font-family:Pangolin,cursive;font-size:72px;color:var(--accent)">{% if page.icon %}<img src="{{ page.icon | relative_url }}" alt="" style="width:100%;height:100%;object-fit:cover">{% else %}{{ page.so_thu_tu | prepend: '0' | slice: -2, 2 }}{% endif %}</span>
+    </figure>
+    <div><span class="chip">{{ page.trang_thai }}</span>{% if page.thang_ra_mat and page.thang_ra_mat != "" %}<span class="chip">{{ page.thang_ra_mat }}</span>{% endif %}</div>
+    {%- if page.google_play and page.google_play != "" %}
+    <p style="margin:24px 0 0"><a class="more" href="{{ page.google_play }}">Tải trên Google Play →</a></p>
+    {%- endif %}
+    <nav class="turns"><a href="{{ '/ung-dung/' | relative_url }}">← Tất cả ứng dụng</a></nav>
+  </aside>
+  <article class="page right">
+    <span class="ribbon" aria-hidden="true"></span>
+    <p class="date">Ứng dụng số {{ page.so_thu_tu }}</p>
+    <h1 class="title">{{ page.title }}</h1>
+    <p class="lede hand" style="font-size:21px">{{ page.mo_ta_ngan }}</p>
+    <div class="prose">{{ content }}</div>
+  </article>
+</div>

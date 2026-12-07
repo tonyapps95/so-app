@@ -1,0 +1,3 @@
+{%- assign wds = "Chủ nhật|Thứ hai|Thứ ba|Thứ tư|Thứ năm|Thứ sáu|Thứ bảy" | split: "|" -%}
+{%- assign wi = include.date | date: "%w" | plus: 0 -%}
+{{- wds[wi] -}}

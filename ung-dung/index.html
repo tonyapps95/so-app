@@ -3,13 +3,8 @@ layout: default
 title: Ứng dụng
 ---
 {%- assign apps = site.apps | where_exp: "a", "a.hien_thi != false" | sort: "so_thu_tu", "last" | reverse -%}
-<section class="wrap sec" style="padding-top:48px">
-  <div class="side">
-    <h2>Ứng dụng</h2>
-    <p class="note">Mỗi app làm tốt một việc nhỏ, cùng AI.</p>
-  </div>
-  <div class="main">
-    {%- for a in apps %}{% include app-row.html app=a %}{% endfor %}
-    {%- if apps.size == 0 %}<div class="empty">Chưa có app nào ở đây. App đầu tiên đang được nấu.</div>{% endif %}
-  </div>
-</section>
+<div class="desk-h" style="margin-top:32px"><h1 class="label">Những app trên bàn</h1></div>
+<div class="notes-board">
+  {%- for a in apps %}{% include app-row.html app=a %}{% endfor %}
+  {%- if apps.size == 0 %}<article class="note"><span class="tape" aria-hidden="true"></span><span class="empty">App đầu tiên đang được nấu.</span></article>{% endif %}
+</div>
