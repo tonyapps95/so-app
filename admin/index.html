@@ -4,18 +4,74 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#6b3f22">
 <title>Quản trị · Sổ App của Tony</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Pangolin&display=swap" rel="stylesheet">
 <style>
-  #voice-link{position:fixed;right:16px;bottom:16px;z-index:1000;display:inline-flex;align-items:center;gap:8px;background:#bf5020;color:#fff8ec;font:800 15px/1 system-ui,sans-serif;text-decoration:none;padding:14px 18px;border-radius:999px;box-shadow:0 4px 0 #8a3d12}
-  #voice-link:hover{filter:brightness(.93)}
+/* Đổi màu trình quản trị (Sveltia CMS) sang tông cuốn sổ: giấy kem, gỗ, cam cháy.
+   Dùng cùng một bảng màu cho cả chế độ sáng và tối để luôn giống cuốn sổ. */
+:root,:root[data-theme],:root[data-theme=light],:root[data-theme=dark]{
+  color-scheme:light !important;
+  --sui-base-hue:28 !important;
+  --sui-font-family-default:Nunito,system-ui,sans-serif !important;
+  --sui-control-font-family:Nunito,system-ui,sans-serif !important;
+  --sui-textbox-font-family:Nunito,system-ui,sans-serif !important;
+  --sui-background-color-1-hsl:41 78% 95% !important;
+  --sui-background-color-2-hsl:39 66% 91% !important;
+  --sui-background-color-3-hsl:37 56% 86% !important;
+  --sui-background-color-4-hsl:35 48% 80% !important;
+  --sui-background-color-5-hsl:30 34% 64% !important;
+  --sui-foreground-color-1-hsl:24 45% 12% !important;
+  --sui-foreground-color-2-hsl:24 42% 16% !important;
+  --sui-foreground-color-3-hsl:24 36% 22% !important;
+  --sui-foreground-color-4-hsl:25 28% 30% !important;
+  --sui-foreground-color-5-hsl:26 22% 40% !important;
+  --sui-border-color-1-hsl:28 32% 42% !important;
+  --sui-border-color-2-hsl:30 36% 58% !important;
+  --sui-border-color-3-hsl:33 40% 74% !important;
+  --sui-primary-accent-color:#bf5020 !important;
+  --sui-primary-accent-color-light:#c95a28 !important;
+  --sui-primary-accent-color-dark:#9e3f17 !important;
+  --sui-primary-accent-color-text:#9e3f17 !important;
+  --sui-primary-accent-color-inverted:#fff8ec !important;
+  --sui-focus-ring-color:#bf5020 !important;
+  --sui-control-medium-border-radius:12px !important;
+  --sui-textbox-border-radius:12px !important;
+}
+body{background:#6b3f22}
+/* tiêu đề trong trình quản trị dùng chữ viết tay */
+h1,h2,h3,[role=heading]{font-family:Pangolin,'Comic Sans MS',cursive !important;font-weight:400 !important}
+/* ô soạn nội dung giống trang giấy kẻ dòng */
+[contenteditable=true]{background-color:#fbf3e1 !important;background-image:linear-gradient(90deg,transparent 22px,#e8a7a0 22px 24px,transparent 24px),repeating-linear-gradient(to bottom,transparent 0 31px,#cfdbe6 31px 32px) !important;background-attachment:local !important;line-height:32px !important;padding-left:36px !important;font-size:17px !important}
+/* nút mở trang viết bằng giọng nói */
+#voice-link{position:fixed;right:16px;bottom:16px;z-index:1000;display:inline-flex;align-items:center;gap:8px;background:#bf5020;color:#fff8ec;font:20px/1 Pangolin,cursive;text-decoration:none;padding:14px 20px;border-radius:999px;box-shadow:0 4px 0 #8a3d12,0 10px 20px -8px rgba(0,0,0,.5)}
+#voice-link:hover{filter:brightness(.93)}
+#voice-link:focus-visible{outline:3px solid #3b2416;outline-offset:3px}
 </style>
 </head>
 <body>
 <a id="voice-link" href="./voice/">
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
   Viết bằng giọng nói
 </a>
 <!-- Sveltia CMS: trình quản trị nội dung, đọc cấu hình từ config.yml cùng thư mục -->
 <script src="https://unpkg.com/@sveltia/cms@0.270.1/dist/sveltia-cms.js"></script>
+<script>
+  // Khung xem trước bài viết trông như một trang sổ
+  try {
+    CMS.registerPreviewStyle(
+      "@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Pangolin&display=swap');" +
+      "html{background:#fbf3e1}" +
+      "body{margin:0;padding:32px 28px 48px 64px;color:#3b2416;font:18px/32px Nunito,system-ui,sans-serif;" +
+      "background:#fbf3e1 linear-gradient(90deg,transparent 46px,#e8a7a0 46px 48px,transparent 48px)," +
+      "repeating-linear-gradient(to bottom,transparent 0 31px,#cfdbe6 31px 32px)}" +
+      "h1,h2,h3{font-family:Pangolin,cursive;font-weight:400;line-height:1.3}" +
+      "img{max-width:100%;border-radius:6px}" +
+      "blockquote{margin:0;padding-left:16px;border-left:3px solid #bf5020;font-family:Pangolin,cursive}",
+      { raw: true }
+    );
+  } catch (e) {}
+</script>
 </body>
 </html>

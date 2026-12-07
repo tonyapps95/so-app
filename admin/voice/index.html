@@ -4,109 +4,99 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#3b2416">
+<meta name="theme-color" content="#6b3f22">
 <title>Viết bằng giọng nói · Sổ App của Tony</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..800,100&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..800,100&family=Nunito:wght@400;600;700;800&family=Pangolin&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/so-tay.css">
 <style>
-/* VOICE   ấm, gọn, như ngồi nói chuyện với cuốn sổ
-   IDEA    máy ghi âm gỗ cũ cạnh trang giấy kem
-   PICTURE nút mic tròn màu cam lớn, có vòng sóng khi đang nghe
-   COLOUR  giấy kem, gỗ sẫm, cam cháy giống blog
-   TYPE    Fraunces SOFT + Nunito
-   LAYOUT  laptop: máy ghi bên trái, trang viết bên phải; điện thoại: mic trên, trang viết dưới */
-:root{--paper:#f5e6cc;--paper2:#fbf2e2;--wood:#ecd5b0;--line:#d9bb8c;--ink:#3b2416;--ink2:#5a3a22;--muted:#6b4a30;--accent:#bf5020;--on:#fff8ec;color-scheme:light}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:var(--paper);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
-.fr,h1{font-family:Fraunces,Georgia,serif;font-variation-settings:'SOFT' 100}
-.grain{height:12px;background:repeating-linear-gradient(90deg,#7a4a2a 0 38px,#8f5b34 38px 70px,#6b3f22 70px 96px)}
-.wrap{max-width:1180px;margin:0 auto;padding:20px max(16px,4vw) 48px}
-.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
-.bar a{font-weight:800;color:var(--ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
-h1{margin:14px 0 20px;font-weight:800;font-size:clamp(34px,6vw,52px);line-height:1.05}
-.grid{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:28px;align-items:start}
-.deck{background:var(--ink);color:var(--paper);border-radius:28px;padding:28px;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;box-shadow:0 8px 0 #24150c;position:sticky;top:16px}
-.mic{width:148px;height:148px;border-radius:50%;border:0;background:var(--accent);color:var(--on);cursor:pointer;display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 6px 0 #8a3d12, inset 0 -8px 0 rgba(0,0,0,.12)}
-.mic:active{transform:translateY(3px);box-shadow:0 3px 0 #8a3d12}
-.mic svg{width:58px;height:58px}
+/* VOICE   ấm, riêng tư, như kể chuyện cho cuốn sổ nghe
+   IDEA    cuốn sổ mở trên bàn gỗ, trang trái đặt chiếc máy ghi âm gỗ cũ, trang phải là trang giấy để chữ hiện ra
+   PICTURE máy ghi âm gỗ có lưới loa, ô số đếm giờ và nút mic cam to
+   COLOUR  giống blog: bàn gỗ, giấy kem kẻ dòng, cam cháy
+   TYPE    Pangolin viết tay cho tiêu đề và lời nhắc, Nunito cho chữ đọc
+   LAYOUT  laptop: máy ghi trang trái, trang viết trang phải; điện thoại: máy ghi trên, trang viết dưới */
+.desk{padding-top:40px}
+.page{min-height:0}
+.setup{position:relative;background:#fdf0c8;max-width:760px;margin:0 0 40px auto;padding:22px 24px 14px;box-shadow:0 10px 18px -8px rgba(0,0,0,.55);transform:rotate(-.6deg);line-height:1.5}
+.setup summary{cursor:pointer;font-family:Pangolin,cursive;font-size:21px;min-height:44px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
+.setup .in{display:grid;gap:12px;padding:6px 0 10px}
+.setup p{margin:0;font-size:15px;color:var(--ink2)}
+.conn{font-family:Nunito,sans-serif;font-size:14px;color:var(--muted)}
+.fld{display:flex;flex-direction:column;gap:2px}
+.fld>span{font-family:Pangolin,cursive;font-size:17px;color:var(--ink2)}
+input[type=text],input[type=password]{font:inherit;font-size:16px;color:var(--ink);background:rgba(255,255,255,.55);border:0;border-bottom:2px dashed #b99b78;border-radius:6px 6px 0 0;padding:8px 10px;width:100%}
+input:focus,textarea:focus,select:focus{outline:3px solid var(--accent);outline-offset:2px}
+.radio{position:sticky;top:16px;background:linear-gradient(160deg,#7a4a2a,#4a2c18);border-radius:26px;padding:22px 22px 26px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;color:#fbf3e1;box-shadow:inset 0 2px 0 rgba(255,255,255,.12),0 14px 24px -10px rgba(0,0,0,.6);line-height:1.4}
+.grille{align-self:stretch;height:64px;border-radius:14px;background:radial-gradient(circle,#2a170b 2.4px,transparent 3px) 0 0/12px 12px,#5c381f;box-shadow:inset 0 2px 6px rgba(0,0,0,.5)}
+.screen{display:flex;justify-content:space-between;align-items:baseline;gap:12px;align-self:stretch;background:#f3e6c4;color:var(--ink);border-radius:10px;padding:6px 14px;box-shadow:inset 0 2px 4px rgba(0,0,0,.25)}
+.state{font-family:Pangolin,cursive;font-size:20px}
+.timer{font-variant-numeric:tabular-nums;font-weight:800}
+.mic{width:140px;height:140px;border-radius:50%;border:6px solid #3b2416;background:var(--accent);color:var(--on-accent);cursor:pointer;display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 6px 0 #2a170b,inset 0 -8px 0 rgba(0,0,0,.15)}
+.mic:active{transform:translateY(3px);box-shadow:0 3px 0 #2a170b}
+.mic svg{width:56px;height:56px}
 .mic.on{background:#e0462a}
-.mic.on::before,.mic.on::after{content:"";position:absolute;inset:-12px;border-radius:50%;border:3px solid #f08a4b;opacity:0}
+.mic.on::before,.mic.on::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:3px solid #f08a4b;opacity:0}
 @media (prefers-reduced-motion:no-preference){.mic.on::before{animation:ring 1.6s ease-out infinite}.mic.on::after{animation:ring 1.6s ease-out .8s infinite}}
 @keyframes ring{from{transform:scale(.9);opacity:.9}to{transform:scale(1.35);opacity:0}}
-.state{font-weight:800;font-size:20px}
-.timer{font-variant-numeric:tabular-nums;color:var(--wood)}
-.deck label{font-size:14px;color:var(--wood)}
-.deck select{font:inherit;font-size:16px;border-radius:12px;border:0;padding:10px 12px;min-height:44px;background:var(--paper);color:var(--ink)}
-.tips{font-size:14px;color:var(--wood);text-align:left;margin:4px 0 0;padding-left:18px}
-.page{background:var(--paper2);border:2px solid var(--line);border-radius:28px;padding:24px;display:flex;flex-direction:column;gap:14px;box-shadow:0 6px 0 #c9a678}
-.fld{display:flex;flex-direction:column;gap:6px}
-.fld>span{font-weight:800;font-size:15px}
-input[type=text],input[type=password],textarea{font:inherit;font-size:16px;color:var(--ink);background:#fffaf1;border:2px solid var(--line);border-radius:14px;padding:12px 14px;width:100%}
-input:focus,textarea:focus,select:focus,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-#title{font-family:Fraunces,Georgia,serif;font-variation-settings:'SOFT' 100;font-size:24px;font-weight:700}
-#body{min-height:300px;resize:vertical;line-height:1.7;font-size:18px}
-.interim{min-height:1.6em;color:var(--muted);font-style:italic}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.btn{font:inherit;font-weight:800;font-size:15px;min-height:44px;padding:10px 16px;border-radius:14px;border:2px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
-.btn:hover{background:var(--wood)}
-.btn.main{background:var(--accent);border-color:var(--accent);color:var(--on);font-size:17px;padding:12px 22px}
+.radio label{font-family:Pangolin,cursive;font-size:16px;color:#f3e6c4}
+.radio select{font:inherit;font-size:16px;border-radius:10px;border:0;padding:8px 12px;min-height:44px;background:#f3e6c4;color:var(--ink)}
+.tips{list-style:none;margin:32px 0 0;padding:0;font-family:Pangolin,cursive;font-size:19px;color:var(--ink2)}
+.tips li::before{content:"✎ ";color:var(--accent)}
+#title{font-family:Pangolin,cursive;font-size:30px;line-height:1.2;background:transparent;border-bottom-color:transparent;padding:0;height:64px}
+#title:focus{border-bottom-color:#b99b78}
+#body{display:block;width:100%;min-height:calc(var(--line)*14);resize:vertical;border:0;padding:0 2px;font:18px/var(--line) Nunito,system-ui,sans-serif;color:var(--ink);background-color:var(--paper);background-image:repeating-linear-gradient(to bottom,transparent 0 calc(var(--line) - 1px),var(--rule) calc(var(--line) - 1px) var(--line));background-attachment:local}
+.interim{min-height:var(--line);font-family:Pangolin,cursive;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+.btn{font-family:Pangolin,cursive;font-size:17px;min-height:44px;padding:6px 14px;border-radius:10px;border:2px dashed var(--ink2);background:rgba(255,255,255,.4);color:var(--ink);cursor:pointer}
+.btn:hover{background:#ecd5b0}
+.btn.main{font-family:Nunito,sans-serif;font-weight:800;background:var(--accent);border:0;color:var(--on-accent);font-size:17px;padding:12px 24px;box-shadow:0 4px 0 #8a3d12}
 .btn.main:hover{filter:brightness(.93)}
-.btn[disabled]{opacity:.5;cursor:not-allowed}
-.check{display:flex;gap:10px;align-items:center;font-weight:700;min-height:44px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.check{display:flex;gap:10px;align-items:center;font-family:Pangolin,cursive;font-size:18px;min-height:44px}
 .check input{width:22px;height:22px;accent-color:var(--accent)}
-.msg{border-radius:16px;padding:14px 16px;font-weight:700}
+.msg{border-radius:10px;padding:12px 16px;font-weight:700;line-height:1.5;margin:8px 0}
 .msg.ok{background:#e4efd6;color:#2d4a14}
 .msg.err{background:#f8dccf;color:#7a2510}
-.msg.info{background:var(--wood);color:var(--ink)}
+.msg.info{background:#ecd5b0;color:var(--ink)}
 .msg a{color:inherit}
-details{background:var(--paper2);border:2px solid var(--line);border-radius:20px;padding:4px 18px;margin-bottom:20px}
-summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
-details .in{display:grid;gap:12px;padding:6px 0 16px}
-details p{margin:0;font-size:15px;color:var(--ink2)}
 .count{font-size:14px;color:var(--muted)}
-@media (max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.deck{position:static;padding:22px}.mic{width:120px;height:120px}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (max-width:860px){.radio{position:static}.tips{margin-top:20px}}
+@media (max-width:600px){.mic{width:116px;height:116px}#title{font-size:26px}}
 </style>
 </head>
 <body>
-<div class="grain"></div>
-<div class="wrap">
-  <div class="bar">
-    <a href="../">← Trang quản trị</a>
-    <span id="conn" class="count"></span>
-  </div>
-  <h1>Viết bằng giọng nói</h1>
+<div class="desk">
+  <nav class="tabs" aria-label="Chuyển trang">
+    <a href="../">Trang quản trị</a>
+    <a class="on" aria-current="page" href="./">Viết bằng giọng nói</a>
+    <a href="../../">Xem cuốn sổ</a>
+  </nav>
 
-  <details id="setup">
-    <summary>Kết nối với GitHub</summary>
-    <div class="in">
-      <p>Trang này đăng bài thẳng lên repo GitHub của blog. Nếu đã đăng nhập trang quản trị trên máy này, trang sẽ tự dùng lại. Nếu chưa, dán token GitHub (Fine-grained, quyền <b>Contents: Read and write</b> cho repo blog) vào đây. Token chỉ lưu trong trình duyệt của máy này.</p>
-      <label class="fld"><span>Repo (tên-tài-khoản/tên-repo)</span><input type="text" id="repo" autocomplete="off" spellcheck="false"></label>
-      <label class="fld"><span>Nhánh</span><input type="text" id="branch" value="main" autocomplete="off" spellcheck="false"></label>
-      <label class="fld"><span>Token GitHub</span><input type="password" id="token" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></label>
-      <div class="row"><button class="btn" id="saveSetup" type="button">Lưu kết nối</button><span id="setupMsg" class="count"></span></div>
-    </div>
-  </details>
-
-  <div class="grid">
-    <section class="deck" aria-label="Máy ghi âm">
-      <button class="mic" id="mic" type="button" aria-label="Bắt đầu nói">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7"/></svg>
-      </button>
-      <div class="state" id="state">Bấm để nói</div>
-      <div class="timer" id="timer">00:00</div>
-      <label for="lang">Ngôn ngữ đang nói</label>
-      <select id="lang"><option value="vi-VN">Tiếng Việt</option><option value="en-US">English</option></select>
+  <div class="book">
+    <section class="page left" aria-label="Máy ghi âm">
+      <div class="radio">
+        <div class="grille" aria-hidden="true"></div>
+        <div class="screen"><span class="state" id="state">Bấm để nói</span><span class="timer" id="timer">00:00</span></div>
+        <button class="mic" id="mic" type="button" aria-label="Bắt đầu nói">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7"/></svg>
+        </button>
+        <label for="lang">Ngôn ngữ đang nói</label>
+        <select id="lang"><option value="vi-VN">Tiếng Việt</option><option value="en-US">English</option></select>
+      </div>
       <ul class="tips">
-        <li>Nói “<b>dấu phẩy</b>”, “<b>dấu chấm</b>”, “<b>chấm hỏi</b>” để thêm dấu câu.</li>
-        <li>Nói “<b>xuống dòng</b>” để sang đoạn mới.</li>
-        <li>Nói xong bấm mic lần nữa để dừng, rồi sửa chữ bên cạnh nếu cần.</li>
+        <li>Nói “dấu phẩy”, “dấu chấm”, “chấm hỏi” để thêm dấu câu.</li>
+        <li>Nói “xuống dòng” để sang đoạn mới.</li>
+        <li>Bấm mic lần nữa để dừng, rồi sửa chữ trên trang giấy.</li>
       </ul>
     </section>
 
-    <section class="page" aria-label="Bài viết">
+    <section class="page right" aria-label="Trang đang viết">
+      <span class="ribbon" aria-hidden="true"></span>
       <div id="support" class="msg info" hidden></div>
-      <label class="fld"><span>Tiêu đề</span><input type="text" id="title" placeholder="Để trống thì lấy câu đầu tiên"></label>
+      <p class="date" id="today"></p>
+      <label class="fld"><span class="sr">Tiêu đề</span><input type="text" id="title" placeholder="Tiêu đề (có thể để trống)"></label>
       <label class="fld"><span>Nội dung</span><textarea id="body" placeholder="Bấm mic và bắt đầu kể…"></textarea></label>
       <div class="interim" id="interim" aria-live="polite"></div>
       <div class="row">
@@ -121,7 +111,27 @@ details p{margin:0;font-size:15px;color:var(--ink2)}
       <div id="result" class="msg" hidden></div>
     </section>
   </div>
+
+  <div class="setup" style="margin-top:48px">
+  <span class="tape" aria-hidden="true"></span>
+  <details id="setup">
+    <summary>Kết nối với GitHub <span id="conn" class="conn"></span></summary>
+    <div class="in">
+      <p>Trang này đăng bài thẳng lên repo GitHub của blog. Nếu đã đăng nhập trang quản trị trên máy này, trang sẽ tự dùng lại. Nếu chưa, dán token GitHub (Fine-grained, quyền <b>Contents: Read and write</b> cho repo blog) vào đây. Token chỉ lưu trong trình duyệt của máy này.</p>
+      <label class="fld"><span>Repo (tên-tài-khoản/tên-repo)</span><input type="text" id="repo" autocomplete="off" spellcheck="false"></label>
+      <label class="fld"><span>Nhánh</span><input type="text" id="branch" value="main" autocomplete="off" spellcheck="false"></label>
+      <label class="fld"><span>Token GitHub</span><input type="password" id="token" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></label>
+      <div class="row"><button class="btn" id="saveSetup" type="button">Lưu kết nối</button><span id="setupMsg" class="count"></span></div>
+    </div>
+  </details>
+  </div>
 </div>
+<script>
+{
+  const wd = ['Chủ nhật','Thứ hai','Thứ ba','Thứ tư','Thứ năm','Thứ sáu','Thứ bảy'], d = new Date(), p2 = n => String(n).padStart(2, '0');
+  document.getElementById('today').textContent = wd[d.getDay()] + ', ' + p2(d.getDate()) + '/' + p2(d.getMonth() + 1) + '/' + d.getFullYear();
+}
+</script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -280,7 +290,7 @@ async function put(repo, branch, tk, path, content, msg){
 els.publish.addEventListener('click', async () => {
   if (listening) stop();
   const repo = (store.get('repo') || els.repo.value).trim(), branch = (store.get('branch') || els.branch.value || 'main').trim(), tk = token();
-  if (!/^[\w.-]+\/[\w.-]+$/.test(repo) || /TEN-/.test(repo) || !tk) { $('setup').open = true; show('err', 'Chưa kết nối GitHub. Điền repo và token ở mục “Kết nối với GitHub” phía trên rồi bấm Lưu kết nối.'); return; }
+  if (!/^[\w.-]+\/[\w.-]+$/.test(repo) || /TEN-/.test(repo) || !tk) { $('setup').open = true; $('setup').scrollIntoView({ block: 'center' }); show('err', 'Chưa kết nối GitHub. Điền repo và token ở mảnh giấy “Kết nối với GitHub” bên dưới cuốn sổ rồi bấm Lưu kết nối.'); return; }
   let body = tidy(els.body.value);
   if (!body) { show('err', 'Chưa có nội dung. Bấm mic và nói vài câu trước đã.'); return; }
   let title = els.title.value.trim();

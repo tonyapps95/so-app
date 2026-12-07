@@ -1,5 +1,8 @@
 # Cấu hình trang quản trị (/admin).
 # Repo của blog trên GitHub (tên-tài-khoản/tên-repo)
+app_title: Sổ App của Tony · Quản trị
+logo_url: logo.svg
+
 backend:
   name: github
   repo: tonyapps95/so-app
