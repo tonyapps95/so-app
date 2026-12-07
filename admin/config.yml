@@ -1,8 +1,8 @@
 # Cấu hình trang quản trị (/admin).
-# Khi đã có repo trên GitHub, chỉ cần sửa dòng "repo" bên dưới thành: ten-tai-khoan/ten-repo
+# Repo của blog trên GitHub (tên-tài-khoản/tên-repo)
 backend:
   name: github
-  repo: TEN-TAI-KHOAN/TEN-REPO
+  repo: tonyapps95/so-app
   branch: main
   commit_messages:
     create: "Viết mới {{collection}}: {{slug}}"
