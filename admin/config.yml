@@ -24,6 +24,9 @@ collections:
     description: Những bài tự sự, ghi chép, suy nghĩ của Tony.
     folder: _posts
     create: true
+    # Ảnh của nhật ký nằm trong /nhat-ky/anh/ nên cũng được khoá như nhật ký
+    media_folder: /nhat-ky/anh
+    public_folder: /nhat-ky/anh
     slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
     sortable_fields: [date, title]
     summary: "{{title}} · {{date | date('DD/MM/YYYY')}}"

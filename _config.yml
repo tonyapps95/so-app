@@ -20,9 +20,12 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - vendor
+  - .ruby-version
 
-# Dùng cho RSS feed (đọc blog bằng ứng dụng RSS)
+# Dùng cho RSS feed. Feed nằm trong /nhat-ky/ nên cũng được khoá như nhật ký.
 title: Sổ App của Tony
 description: Nhật ký làm những app nhỏ cùng AI.
 plugins:
   - jekyll-feed
+feed:
+  path: nhat-ky/feed.xml

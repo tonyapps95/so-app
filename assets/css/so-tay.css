@@ -70,6 +70,14 @@ h1,h2,h3{font-family:Pangolin,'Comic Sans MS',cursive;font-weight:400;margin:0}
 .prose code{overflow-wrap:anywhere}
 .more{font-family:Pangolin,cursive;font-size:20px;color:var(--accent)}
 
+/* trang nhật ký bị khoá: dây chun ngang trang như sổ tay thật */
+.locked{padding-right:clamp(64px,8vw,110px)}
+.strap{position:absolute;top:0;bottom:0;right:clamp(22px,3vw,40px);width:18px;background:linear-gradient(90deg,#8a3d12,var(--accent) 40%,#d9703f 60%,#8a3d12);box-shadow:-3px 0 6px rgba(0,0,0,.18),3px 0 6px rgba(0,0,0,.18)}
+.unlock{display:inline-flex;align-items:center;min-height:48px;margin-top:8px;background:var(--accent);color:var(--on-accent);text-decoration:none;font-weight:800;padding:8px 22px;border-radius:14px;box-shadow:0 4px 0 #8a3d12}
+.unlock:hover{color:var(--on-accent);filter:brightness(.93)}
+.note-s{margin:12px 0 0;font-size:15px;color:var(--muted)}
+.tabs .lock{width:15px;height:15px;margin-left:6px}
+
 /* trang bìa trái */
 .cover-title{font-weight:800;font-size:clamp(44px,5.4vw,72px);line-height:1;letter-spacing:-.02em;margin:0 0 calc(var(--line)/2);padding-top:6px;text-wrap:balance}
 .tagline{font-family:Pangolin,cursive;font-size:21px;color:var(--ink2);margin:0 0 var(--line)}

@@ -61,6 +61,9 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--accent);outline-
 .msg.info{background:#ecd5b0;color:var(--ink)}
 .msg a{color:inherit}
 .count{font-size:14px;color:var(--muted)}
+.ask{background:#fdf0c8;border-radius:10px;padding:10px 16px 12px;margin:0 0 16px;box-shadow:0 6px 12px -8px rgba(0,0,0,.4);transform:rotate(-.5deg)}
+.ask .q{margin:0;font-family:Pangolin,cursive;font-size:21px;line-height:1.4;color:var(--ink)}
+.ask .q::before{content:"Cuốn sổ hỏi: ";color:var(--accent)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media (max-width:860px){.radio{position:static}.tips{margin-top:20px}}
 @media (max-width:600px){.mic{width:116px;height:116px}#title{font-size:26px}}
@@ -96,6 +99,13 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--accent);outline-
       <span class="ribbon" aria-hidden="true"></span>
       <div id="support" class="msg info" hidden></div>
       <p class="date" id="today"></p>
+      <div class="ask" id="ask">
+        <p class="q" id="q" aria-live="polite"></p>
+        <div class="row" style="margin:4px 0 0">
+          <button class="btn" id="useQ" type="button">Trả lời câu này</button>
+          <button class="btn" id="nextQ" type="button">Câu khác</button>
+        </div>
+      </div>
       <label class="fld"><span class="sr">Tiêu đề</span><input type="text" id="title" placeholder="Tiêu đề (có thể để trống)"></label>
       <label class="fld"><span>Nội dung</span><textarea id="body" placeholder="Bấm mic và bắt đầu kể…"></textarea></label>
       <div class="interim" id="interim" aria-live="polite"></div>
@@ -121,7 +131,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--accent);outline-
       <label class="fld"><span>Repo (tên-tài-khoản/tên-repo)</span><input type="text" id="repo" autocomplete="off" spellcheck="false"></label>
       <label class="fld"><span>Nhánh</span><input type="text" id="branch" value="main" autocomplete="off" spellcheck="false"></label>
       <label class="fld"><span>Token GitHub</span><input type="password" id="token" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></label>
-      <div class="row"><button class="btn" id="saveSetup" type="button">Lưu kết nối</button><span id="setupMsg" class="count"></span></div>
+      <div class="row"><button class="btn" id="saveSetup" type="button">Lưu kết nối</button><button class="btn" id="logout" type="button">Đăng xuất trên máy này</button><span id="setupMsg" class="count"></span></div>
     </div>
   </details>
   </div>
@@ -166,16 +176,45 @@ $('saveSetup').addEventListener('click', () => {
   $('setupMsg').textContent = 'Đã lưu.'; showConn();
 });
 
+$('logout').addEventListener('click', () => {
+  try { ['token', 'repo', 'branch'].forEach(k => localStorage.removeItem('tonyvoice.' + k)); localStorage.removeItem('sveltia-cms.user'); } catch (e) {}
+  els.token.value = '';
+  $('setupMsg').textContent = 'Đã xoá token khỏi máy này. Trang quản trị trên máy này cũng đã đăng xuất.';
+  showConn();
+});
+
+/* ---------- câu hỏi gợi ý ---------- */
+const questions = [
+  'Hôm nay mình làm được gì cho app?',
+  'Điều gì làm mình vui nhất hôm nay?',
+  'Hôm nay mình vấp ở đâu, và đã gỡ ra thế nào?',
+  'Một điều mới mình vừa học được là gì?',
+  'Nếu ngày mai chỉ làm được một việc, mình chọn việc gì?',
+  'Có ai hay điều gì giúp mình hôm nay không?',
+  'Mình đang lo lắng điều gì? Nói ra cho nhẹ.',
+  'Một ý tưởng app mới vừa loé lên?',
+  'Người dùng app của mình hôm nay sẽ cần gì?',
+  'Tuần này mình tự hào nhất về điều gì?',
+  'Có việc gì mình đang trì hoãn? Vì sao?',
+  'Nếu kể cho mình của năm sau nghe về hôm nay, mình sẽ kể gì?'
+];
+let qi = Math.floor(Math.random() * questions.length);
+function showQ(){ $('q').textContent = questions[qi]; }
+function askVisible(){ $('ask').hidden = !!els.body.value.trim(); }
+$('nextQ').addEventListener('click', () => { qi = (qi + 1) % questions.length; showQ(); });
+$('useQ').addEventListener('click', () => { els.title.value = questions[qi]; save(); els.body.focus(); });
+showQ();
+
 /* ---------- bản nháp tự lưu ---------- */
 els.title.value = store.get('title') || '';
 els.body.value = store.get('body') || '';
 els.tags.value = store.get('tags') || '';
 els.lang.value = store.get('lang') || 'vi-VN';
 function words(){ const n = els.body.value.trim() ? els.body.value.trim().split(/\s+/).length : 0; els.count.textContent = n + ' chữ'; }
-function save(){ store.set('title', els.title.value); store.set('body', els.body.value); store.set('tags', els.tags.value); words(); }
+function save(){ store.set('title', els.title.value); store.set('body', els.body.value); store.set('tags', els.tags.value); words(); askVisible(); }
 ['input', 'change'].forEach(ev => { els.title.addEventListener(ev, save); els.body.addEventListener(ev, save); els.tags.addEventListener(ev, save); });
 els.lang.addEventListener('change', () => { store.set('lang', els.lang.value); if (listening) { stop(); start(); } });
-words();
+words(); askVisible();
 
 /* ---------- hoàn tác ---------- */
 let undoText = null;

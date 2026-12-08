@@ -13,37 +13,30 @@ title: Trang đầu
       <span class="sun" aria-hidden="true"></span>
       <div><q>{{ s.quote }}</q><small>{{ s.quote_label }} · {{ s.author }}</small></div>
     </div>
-    <h2 class="toc-h">Mục lục</h2>
+    <h2 class="toc-h">Trong cuốn sổ</h2>
     <ol class="toc">
-      {%- for p in site.posts limit: 8 %}
-      <li><a href="{{ p.url | relative_url }}"><span class="t">{{ p.title }}</span><span class="dots"></span><span class="p">trang {{ site.posts.size | minus: forloop.index0 }}</span></a></li>
-      {%- endfor %}
+      <li><a href="#tren-ban"><span class="t">Những app trên bàn</span><span class="dots"></span><span class="p">công khai</span></a></li>
+      <li><a href="{{ '/ve-tony/' | relative_url }}"><span class="t">Về {{ s.author }}</span><span class="dots"></span><span class="p">công khai</span></a></li>
+      <li><a href="{{ '/nhat-ky/' | relative_url }}"><span class="t">Nhật ký</span><span class="dots"></span><span class="p">riêng tư</span></a></li>
     </ol>
-    {%- if site.posts.size > 8 %}<a class="more" href="{{ '/nhat-ky/' | relative_url }}">Xem cả cuốn sổ →</a>{% endif %}
-    {%- if site.posts.size == 0 %}<p class="empty">Chưa có trang nào được viết.</p>{% endif %}
     <span class="folio">bìa trong</span>
   </section>
 
-  <section class="page right" aria-label="Trang mới nhất">
-    <span class="ribbon" aria-hidden="true"></span>
-    {%- if latest %}
-    <p class="date">{% include weekday.html date=latest.date %}, {{ latest.date | date: "%d/%m/%Y" }}</p>
-    <h2 class="title"><a href="{{ latest.url | relative_url }}">{{ latest.title }}</a></h2>
-    <div class="prose"><p>{{ latest.content | strip_html | normalize_whitespace | truncatewords: 150 }}</p></div>
-    <a class="more" href="{{ latest.url | relative_url }}">Đọc tiếp trang này →</a>
-    <span class="folio">trang {{ site.posts.size }}</span>
-    {%- if site.posts.size > 1 %}
-    {%- assign older = site.posts[1] -%}
-    <a class="dogear" href="{{ older.url | relative_url }}" aria-label="Lật sang trang trước: {{ older.title }}"><span>trang<br>trước</span></a>
+  <section class="page right locked" aria-label="Nhật ký riêng tư">
+    <span class="strap" aria-hidden="true"></span>
+    <p class="date">Trang riêng</p>
+    <h2 class="title">Những trang nhật ký được giữ riêng.</h2>
+    <p class="lede">Đây là nơi {{ s.author }} ghi lại suy nghĩ hằng ngày. Chỉ những người được {{ s.author }} mời mới đọc được.</p>
+    {%- if site.posts.size > 0 %}
+    <p class="lede hand" style="font-size:20px">Đã viết {{ site.posts.size }} trang, trang gần nhất ngày {{ site.posts.first.date | date: "%d/%m/%Y" }}.</p>
     {%- endif %}
-    {%- else %}
-    <p class="date">Trang trắng</p>
-    <h2 class="title">Cuốn sổ đang chờ dòng đầu tiên.</h2>
-    {%- endif %}
+    <a class="unlock" href="{{ '/nhat-ky/' | relative_url }}">Mở sổ bằng email được mời</a>
+    <p class="note-s">Bấm vào sẽ hỏi email, rồi gửi mã đăng nhập vào email đó.</p>
+    <span class="folio">trang {{ site.posts.size | plus: 1 }}</span>
   </section>
 </div>
 
-<div class="desk-h"><h2 class="label">Những app trên bàn</h2></div>
+<div class="desk-h" id="tren-ban"><h2 class="label">Những app trên bàn</h2></div>
 <div class="notes-board">
   {%- for a in apps %}{% include app-row.html app=a %}{% endfor %}
   {%- if apps.size == 0 %}<article class="note"><span class="tape" aria-hidden="true"></span><span class="empty">App đầu tiên đang được nấu.</span></article>{% endif %}

@@ -14,13 +14,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..800,100&family=Nunito:wght@400;600;700;800&family=Pangolin&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ '/assets/css/so-tay.css' | relative_url }}">
-<link rel="alternate" type="application/rss+xml" title="{{ s.title }}" href="{{ '/feed.xml' | relative_url }}">
+{%- if page.url contains '/nhat-ky/' %}
+<link rel="alternate" type="application/rss+xml" title="{{ s.title }}" href="{{ '/nhat-ky/feed.xml' | relative_url }}">
+{%- endif %}
 </head>
 <body>
 <div class="desk">
   <nav class="tabs" aria-label="Mục lục sổ">
     <a href="{{ '/' | relative_url }}" {% if page.url == '/' or page.url == '/index.html' %}class="on" aria-current="page"{% endif %}>Trang đầu</a>
-    <a href="{{ '/nhat-ky/' | relative_url }}" {% if page.url contains '/nhat-ky/' %}class="on" aria-current="page"{% endif %}>Nhật ký</a>
+    <a href="{{ '/nhat-ky/' | relative_url }}" {% if page.url contains '/nhat-ky/' %}class="on" aria-current="page"{% endif %}>Nhật ký<svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-label="riêng tư" role="img"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></a>
     <a href="{{ '/ung-dung/' | relative_url }}" {% if page.url contains '/ung-dung/' %}class="on" aria-current="page"{% endif %}>Ứng dụng</a>
     <a href="{{ '/ve-tony/' | relative_url }}" {% if page.url contains '/ve-tony/' %}class="on" aria-current="page"{% endif %}>Về {{ s.author }}</a>
   </nav>
