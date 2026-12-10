@@ -27,7 +27,7 @@
 .fld>span{font-family:Pangolin,cursive;font-size:17px;color:var(--ink2)}
 input[type=text],input[type=password]{font:inherit;font-size:16px;color:var(--ink);background:rgba(255,255,255,.55);border:0;border-bottom:2px dashed #b99b78;border-radius:6px 6px 0 0;padding:8px 10px;width:100%}
 input:focus,textarea:focus,select:focus{outline:3px solid var(--accent);outline-offset:2px}
-.radio{position:sticky;top:16px;background:linear-gradient(160deg,#7a4a2a,#4a2c18);border-radius:26px;padding:22px 22px 26px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;color:#fbf3e1;box-shadow:inset 0 2px 0 rgba(255,255,255,.12),0 14px 24px -10px rgba(0,0,0,.6);line-height:1.4}
+.radio{position:relative;background:linear-gradient(160deg,#7a4a2a,#4a2c18);border-radius:26px;padding:22px 22px 26px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;color:#fbf3e1;box-shadow:inset 0 2px 0 rgba(255,255,255,.12),0 14px 24px -10px rgba(0,0,0,.6);line-height:1.4}
 .grille{align-self:stretch;height:64px;border-radius:14px;background:radial-gradient(circle,#2a170b 2.4px,transparent 3px) 0 0/12px 12px,#5c381f;box-shadow:inset 0 2px 6px rgba(0,0,0,.5)}
 .screen{display:flex;justify-content:space-between;align-items:baseline;gap:12px;align-self:stretch;background:#f3e6c4;color:var(--ink);border-radius:10px;padding:6px 14px;box-shadow:inset 0 2px 4px rgba(0,0,0,.25)}
 .state{font-family:Pangolin,cursive;font-size:20px}
@@ -359,7 +359,9 @@ els.publish.addEventListener('click', async () => {
         : 'Đã đăng “' + esc(title) + '”. Khoảng 1–2 phút nữa bài sẽ hiện ở <a href="' + esc(url) + '">đây</a>. Muốn sửa thì vào <a href="../">trang quản trị</a>.');
       remember(); els.body.value = ''; els.title.value = ''; els.tags.value = ''; els.draft.checked = false; save();
     } else if (res.status === 401 || res.status === 403) {
-      show('err', 'GitHub từ chối token (mã ' + res.status + '). Kiểm tra token còn hạn và có quyền Contents: Read and write cho repo ' + esc(repo) + '.');
+      let why = ''; try { why = (await res.json()).message || ''; } catch (e) {}
+      show('err', 'GitHub từ chối token (mã ' + res.status + (why ? ': “' + esc(why) + '”' : '') + '). Bài vẫn còn nguyên ở đây, đừng xoá. Thường là token chưa có quyền <b>Contents: Read and write</b> cho repo ' + esc(repo) + ', hoặc token đã hết hạn. Tạo token mới rồi dán vào mảnh giấy “Kết nối với GitHub” bên dưới, bấm Lưu kết nối, rồi bấm Đăng bài lại.');
+      $('setup').open = true;
     } else if (res.status === 404) {
       show('err', 'Không tìm thấy repo ' + esc(repo) + ' hoặc nhánh ' + esc(branch) + '. Kiểm tra lại tên trong mục Kết nối.');
     } else {
