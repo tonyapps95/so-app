@@ -296,7 +296,7 @@ async function meterOn(){
       let peak = 0; for (const v of buf) peak = Math.max(peak, Math.abs(v - 128));
       const lv = Math.min(100, peak * 1.6);
       $('level').style.width = lv + '%';
-      if (lv > 12) heard = true;
+      if (lv > 8) heard = true;
       meter.raf = requestAnimationFrame(loop);
     };
     loop();
@@ -349,7 +349,7 @@ function start(){
   clearTimeout(hintTimer);
   hintTimer = setTimeout(() => {
     if (!listening || gotText) return;
-    if (meter && !heard) micMsg('Thanh âm lượng không nhúc nhích: máy chưa nghe thấy anh. Kiểm tra micro đang chọn trong cài đặt máy, hoặc ứng dụng khác (Notion, Zoom…) đang giữ micro.', true);
+    if (meter && !heard) { const name = (meter.stream.getAudioTracks()[0] || {}).label || 'không rõ tên'; micMsg('Thanh âm lượng không nhúc nhích: máy chưa nghe thấy anh. Trình duyệt đang dùng micro: “' + name + '”. Nếu không phải micro anh đang nói vào, hãy đổi micro trong cài đặt trình duyệt hoặc Windows. Kiểm tra cả nút tắt tiếng micro trên bàn phím hay tai nghe.', true); }
     else micMsg('Micro có nghe tiếng nhưng chưa ra chữ. Nếu anh dùng Brave, Opera hay Cốc Cốc, hãy mở trang bằng Chrome hoặc Edge. Nói chậm, rõ thêm một chút cũng được.', true);
   }, 9000);
 }
