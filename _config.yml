@@ -29,3 +29,6 @@ plugins:
   - jekyll-feed
 feed:
   path: nhat-ky/feed.xml
+
+# Bài đăng ngay sau khi bấm vẫn hiện dù đồng hồ máy lệch vài giây
+future: true
