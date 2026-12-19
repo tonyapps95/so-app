@@ -158,3 +158,13 @@ h1,h2,h3{font-family:Pangolin,'Comic Sans MS',cursive;font-weight:400;margin:0}
   .stamp .sun{width:84px;height:84px}
   .stamp .sun::after{inset:22px}
 }
+
+/* nút viết trang hôm nay */
+.write-today{position:relative;background:#fff6cf;border-radius:6px;padding:26px 22px 20px;margin:0 0 var(--line);box-shadow:0 2px 0 rgba(90,50,20,.12),0 10px 22px -10px rgba(90,50,20,.45);transform:rotate(-.8deg)}
+.write-today .tape{transform:rotate(2deg)}
+.wt-date{margin:0;line-height:1.4;font-weight:800;color:var(--accent);font-size:15px;letter-spacing:.02em}
+.wt-ask{margin:4px 0 14px;font-family:Pangolin,cursive;font-size:22px;line-height:1.3;color:var(--ink)}
+.wt-btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.wt-btns .unlock{margin:0;gap:8px}
+.wt-type{display:inline-flex;align-items:center;min-height:48px;padding:8px 18px;border-radius:14px;border:2px dashed var(--accent);color:var(--accent);font-weight:800;text-decoration:none}
+.wt-type:hover{background:rgba(191,80,32,.08)}

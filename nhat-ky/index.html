@@ -8,6 +8,15 @@ title: Nhật ký
   <section class="page left plain" aria-label="Giới thiệu mục lục">
     <h1 class="title">Mục lục</h1>
     <p class="tagline">Những điều {{ s.author }} nghĩ, làm và học được, ghi lại theo ngày.</p>
+    <div class="write-today" aria-label="Viết trang hôm nay">
+      <span class="tape" aria-hidden="true"></span>
+      <p class="wt-date" id="wt-date">Hôm nay</p>
+      <p class="wt-ask">Hôm nay {{ s.author }} muốn ghi lại điều gì?</p>
+      <div class="wt-btns">
+        <a class="unlock wt-voice" href="{{ '/admin/voice/' | relative_url }}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12Z"/></svg>Nói để viết</a>
+        <a class="wt-type" href="{{ '/admin/#/collections/posts/new' | relative_url }}">Gõ bằng tay</a>
+      </div>
+    </div>
     <ul class="notes">
       <li>{{ site.posts.size }} trang đã viết</li>
       {%- for y in years %}<li><a href="#nam-{{ y.name }}">Năm {{ y.name }} · {{ y.items.size }} trang</a></li>{% endfor %}
@@ -29,3 +38,7 @@ title: Nhật ký
     {%- if site.posts.size == 0 %}<p class="empty">Chưa có trang nào được viết.</p>{% endif %}
   </section>
 </div>
+<script>
+(function(){var d=new Date(),w=['Chủ nhật','Thứ hai','Thứ ba','Thứ tư','Thứ năm','Thứ sáu','Thứ bảy'][d.getDay()];
+document.getElementById('wt-date').textContent=w+', ngày '+d.getDate()+' tháng '+(d.getMonth()+1)+' năm '+d.getFullYear();})();
+</script>
