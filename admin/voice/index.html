@@ -39,6 +39,10 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--accent);outline-
 .mic.on::before,.mic.on::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:3px solid #f08a4b;opacity:0}
 @media (prefers-reduced-motion:no-preference){.mic.on::before{animation:ring 1.6s ease-out infinite}.mic.on::after{animation:ring 1.6s ease-out .8s infinite}}
 @keyframes ring{from{transform:scale(.9);opacity:.9}to{transform:scale(1.35);opacity:0}}
+.meter{align-self:stretch;height:10px;border-radius:6px;background:#2a170b;overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,.6)}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f6c56b,#f08a4b,#e0462a);border-radius:6px;transition:width .08s linear}
+.micmsg{align-self:stretch;margin:0;background:#fdf0c8;color:#5a2a10;border-radius:10px;padding:10px 12px;font-size:15px;line-height:1.45;text-align:left}
+.micmsg.err{background:#f9d6c8;color:#7a1f0a}
 .radio label{font-family:Pangolin,cursive;font-size:16px;color:#f3e6c4}
 .radio select{font:inherit;font-size:16px;border-radius:10px;border:0;padding:8px 12px;min-height:44px;background:#f3e6c4;color:var(--ink)}
 .tips{list-style:none;margin:32px 0 0;padding:0;font-family:Pangolin,cursive;font-size:19px;color:var(--ink2)}
@@ -82,6 +86,8 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--accent);outline-
       <div class="radio">
         <div class="grille" aria-hidden="true"></div>
         <div class="screen"><span class="state" id="state">Bấm để nói</span><span class="timer" id="timer">00:00</span></div>
+        <div class="meter" id="meter" aria-hidden="true"><i id="level"></i></div>
+        <p class="micmsg" id="micmsg" role="status" hidden></p>
         <button class="mic" id="mic" type="button" aria-label="Bắt đầu nói">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7"/></svg>
         </button>
@@ -272,13 +278,46 @@ function setUI(on){
   els.mic.setAttribute('aria-label', on ? 'Dừng nói' : 'Bắt đầu nói');
   els.state.textContent = on ? 'Đang nghe…' : 'Bấm để nói';
 }
+/* đồng hồ đo âm lượng: cho thấy micro có nghe được tiếng hay không */
+const isAndroid = /Android/i.test(navigator.userAgent);
+let meter = null, heard = false, gotText = false, hintTimer = null, failCount = 0;
+function micMsg(text, err){ const m = $('micmsg'); if (!text) { m.hidden = true; return; } m.hidden = false; m.className = 'micmsg' + (err ? ' err' : ''); m.textContent = text; }
+async function meterOn(){
+  if (isAndroid || !navigator.mediaDevices || meter) return;
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const an = ctx.createAnalyser(); an.fftSize = 512;
+    ctx.createMediaStreamSource(stream).connect(an);
+    const buf = new Uint8Array(an.fftSize);
+    meter = { stream, ctx, raf: 0 };
+    const loop = () => {
+      an.getByteTimeDomainData(buf);
+      let peak = 0; for (const v of buf) peak = Math.max(peak, Math.abs(v - 128));
+      const lv = Math.min(100, peak * 1.6);
+      $('level').style.width = lv + '%';
+      if (lv > 12) heard = true;
+      meter.raf = requestAnimationFrame(loop);
+    };
+    loop();
+  } catch (e) { /* không mở được đồng hồ thì vẫn nhận giọng bình thường */ }
+}
+function meterOff(){
+  if (!meter) return;
+  cancelAnimationFrame(meter.raf); meter.stream.getTracks().forEach(t => t.stop()); meter.ctx.close(); meter = null;
+  $('level').style.width = '0';
+}
+function fail(text){ listening = false; try { rec && rec.abort(); } catch (e) {} clearInterval(tick); clearTimeout(hintTimer); meterOff(); setUI(false); els.state.textContent = 'Chưa nghe được'; micMsg(text, true); }
 function start(){
   if (!SR) return;
   rec = new SR();
   rec.lang = els.lang.value; rec.continuous = true; rec.interimResults = true;
-  lastFinal = '';
+  lastFinal = ''; heard = false; gotText = false; failCount = 0;
+  micMsg('Đang nghe… Nói thử một câu, chữ sẽ hiện màu xám ngay dưới ô Nội dung.');
   rec.onresult = e => {
     let interim = '';
+    if (!gotText) { gotText = true; micMsg(''); }
+    failCount = 0;
     for (let i = e.resultIndex; i < e.results.length; i++) {
       const r = e.results[i], t = r[0].transcript;
       if (r.isFinal) {
@@ -291,16 +330,30 @@ function start(){
     els.interim.textContent = interim;
   };
   rec.onerror = e => {
-    if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { listening = false; setUI(false); show('err', 'Trình duyệt chưa cho phép dùng micro. Bấm biểu tượng ổ khoá cạnh địa chỉ trang, bật Micro rồi thử lại.'); }
-    else if (e.error === 'network') { show('err', 'Nhận giọng nói cần có mạng. Kiểm tra kết nối rồi bấm mic lại.'); listening = false; setUI(false); }
+    if (e.error === 'not-allowed' || e.error === 'service-not-allowed') fail(navigator.brave ? 'Trình duyệt Brave không có dịch vụ nhận giọng nói. Anh mở trang này bằng Chrome hoặc Edge nhé.' : 'Trình duyệt chưa cho phép dùng micro. Bấm biểu tượng ổ khoá cạnh địa chỉ trang, bật Micro rồi bấm mic lại.');
+    else if (e.error === 'audio-capture') fail('Không lấy được tiếng từ micro. Kiểm tra micro đã cắm chưa, và tắt ứng dụng khác đang ghi âm (ví dụ Notion đang “transcribing”, Zoom, Meet) rồi bấm mic lại.');
+    else if (e.error === 'network') fail(navigator.brave ? 'Trình duyệt Brave chặn dịch vụ nhận giọng nói. Anh mở trang này bằng Chrome hoặc Edge nhé.' : 'Dịch vụ nhận giọng nói không kết nối được. Kiểm tra mạng, hoặc thử Chrome hay Edge, rồi bấm mic lại.');
+    else if (e.error === 'language-not-supported') fail('Trình duyệt này không nhận được ngôn ngữ đã chọn. Thử Chrome hoặc Edge nhé.');
+    else if (e.error !== 'no-speech' && e.error !== 'aborted') failCount++;
   };
-  rec.onend = () => { els.interim.textContent = ''; if (listening) { try { rec.start(); lastFinal = ''; } catch (e) { setTimeout(() => listening && start(), 300); } } else { clearInterval(tick); setUI(false); } };
+  rec.onend = () => {
+    els.interim.textContent = '';
+    if (!listening) { clearInterval(tick); return; }
+    if (failCount > 3) return fail('Trình duyệt dừng nhận giọng nói liên tục. Thử tải lại trang, hoặc mở bằng Chrome hay Edge.');
+    try { rec.start(); lastFinal = ''; } catch (e) { setTimeout(() => listening && start(), 300); }
+  };
   try { rec.start(); } catch (e) {}
-  listening = true; setUI(true);
+  listening = true; setUI(true); meterOn();
   t0 = Date.now(); clearInterval(tick);
   tick = setInterval(() => { const s = Math.floor((Date.now() - t0) / 1000); els.timer.textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }, 500);
+  clearTimeout(hintTimer);
+  hintTimer = setTimeout(() => {
+    if (!listening || gotText) return;
+    if (meter && !heard) micMsg('Thanh âm lượng không nhúc nhích: máy chưa nghe thấy anh. Kiểm tra micro đang chọn trong cài đặt máy, hoặc ứng dụng khác (Notion, Zoom…) đang giữ micro.', true);
+    else micMsg('Micro có nghe tiếng nhưng chưa ra chữ. Nếu anh dùng Brave, Opera hay Cốc Cốc, hãy mở trang bằng Chrome hoặc Edge. Nói chậm, rõ thêm một chút cũng được.', true);
+  }, 9000);
 }
-function stop(){ listening = false; if (rec) try { rec.stop(); } catch (e) {} clearInterval(tick); setUI(false); }
+function stop(){ listening = false; if (rec) try { rec.stop(); } catch (e) {} clearInterval(tick); clearTimeout(hintTimer); meterOff(); setUI(false); if (!gotText) micMsg(''); }
 els.mic.addEventListener('click', () => { listening ? stop() : (remember(), start()); });
 
 /* ---------- đăng bài ---------- */
