@@ -15,7 +15,7 @@
   },
   "build": {
     "appId": "vn.tonyapps.buico",
-    "compression": "store",
+    "electronLanguages": ["vi", "en-US"],
     "files": [
       "index.html",
       "css/**",
