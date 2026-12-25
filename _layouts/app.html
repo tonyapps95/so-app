@@ -8,6 +8,9 @@ layout: default
       <span style="display:flex;align-items:center;justify-content:center;aspect-ratio:1;background:#ecd5b0;font-family:Pangolin,cursive;font-size:72px;color:var(--accent)">{% if page.icon %}<img src="{{ page.icon | relative_url }}" alt="" style="width:100%;height:100%;object-fit:cover">{% else %}{{ page.so_thu_tu | prepend: '0' | slice: -2, 2 }}{% endif %}</span>
     </figure>
     <div><span class="chip">{{ page.trang_thai }}</span>{% if page.thang_ra_mat and page.thang_ra_mat != "" %}<span class="chip">{{ page.thang_ra_mat }}</span>{% endif %}</div>
+    {%- if page.mo_app and page.mo_app != "" %}
+    <p style="margin:24px 0 0"><a class="unlock" href="{{ page.mo_app | relative_url }}">Mở app</a></p>
+    {%- endif %}
     {%- if page.google_play and page.google_play != "" %}
     <p style="margin:24px 0 0"><a class="more" href="{{ page.google_play }}">Tải trên Google Play →</a></p>
     {%- endif %}
