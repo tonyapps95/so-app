@@ -21,6 +21,7 @@ exclude:
   - Gemfile.lock
   - vendor
   - .ruby-version
+  - game-con-trung   # game desktop, không đưa lên blog
 
 # Dùng cho RSS feed. Feed nằm trong /nhat-ky/ nên cũng được khoá như nhật ký.
 title: Sổ App của Tony
